@@ -251,6 +251,18 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 .login h1{font-size:var(--fs-9);font-weight:700;letter-spacing:-.025em;margin:18px 0 4px}.login h1 span{font-weight:400}
 .login p.tag{color:#B9C8D6;margin:0 0 34px;font-size:var(--fs-5);max-width:30ch}
 .login h2{color:#fff;font-size:var(--fs-6);margin:0 0 12px}
+.lform{display:flex;flex-direction:column;gap:12px;max-width:420px}
+.lform h2{margin:0 0 2px}
+.lf{display:flex;flex-direction:column;gap:6px}.lf>span:first-child{font-size:var(--fs-3);font-weight:600;color:#D5E0EA}
+.login .inp{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:16px;min-height:50px}
+.login .inp::placeholder{color:#9FB2C3}.login .inp:focus{border-color:#fff;outline:2px solid rgba(255,255,255,.35);outline-offset:1px}
+.pwrap{position:relative;display:block}.pwrap .inp{width:100%;padding-right:52px}
+.eye{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:46px;height:46px;border:0;background:none;color:#D5E0EA;display:grid;place-items:center;cursor:pointer}.eye .i{width:20px;height:20px}
+.lerr{min-height:0;margin:0;color:#FFC9C4;font-size:var(--fs-4);font-weight:600}.lerr:empty{display:none}
+.lform .btn.white{min-height:52px;justify-content:center;font-size:var(--fs-5);margin-top:4px}
+.lhelp{margin:2px 0 0;color:#B9C8D6;font-size:var(--fs-3);line-height:1.45}
+.pwgen{display:flex;gap:8px}.pwgen .inp{flex:1;min-width:0}.pwgen .btn{flex:none}
+.codes{display:grid;gap:10px;margin:6px 0 4px}.codes div{background:var(--paper2,var(--bg));border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}.codes small{display:block;color:var(--mut);font-size:var(--fs-3)}.codes b{font-size:var(--fs-7);letter-spacing:.02em;user-select:all;-webkit-user-select:all}
 .people{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .person{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:12px;color:#fff;text-align:left;cursor:pointer}
 .person b{display:block;font-weight:600}.person small{color:#9FB2C4;font-size:var(--fs-2)}
@@ -433,6 +445,7 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 [data-theme="dark"] .leaflet-container .leaflet-control-attribution a{color:var(--lake)}
 /* Écran de connexion : liens */
 .login .alts{display:flex;flex-direction:column;align-items:flex-start;margin-top:14px}
+.login .alt,.login .alt2{min-height:44px}
 .login .alt2{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:none;border:0;color:#B9C8D6;font-size:var(--fs-4);font-weight:600;padding:10px 0;cursor:pointer}.login .alt2 svg.i{width:18px;height:18px}
 /* Guide de l'application */
 #guide:empty{display:none}
@@ -575,7 +588,7 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 <script>
 'use strict';
 /* ================= Icônes ================= */
-const IC={
+const IC={eyeoff:'<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A9.8 9.8 0 0 1 12 5c5 0 8.7 4.3 9.8 7a12.6 12.6 0 0 1-2.9 3.9M6.6 6.6A12.7 12.7 0 0 0 2.2 12c1.1 2.7 4.8 7 9.8 7 1.7 0 3.2-.5 4.5-1.2"/>',login:'<path d="M15 3h3.5A1.5 1.5 0 0 1 20 4.5v15a1.5 1.5 0 0 1-1.5 1.5H15M10 17l5-5-5-5M15 12H3"/>',share:'<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/>',
  moon:'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
  book:'<path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z"/><path d="M12 6.5v13"/>',
  cal:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18M9 15l2 2 4-4"/>',
@@ -736,6 +749,15 @@ const dayKey=(d,s)=>`d:${d}:${s}`;
 const staffName=id=>(DB['s:'+id]||{}).name||'?';
 const staffColor=id=>(DB['s:'+id]||{}).color||'#55606B';
 const conf=()=>Object.assign({start:'08:30',end:'16:00',pause:30,pauseHoliday:60,duration:45,travel:10,tasks:DEFAULT_TASKS,message:''},DB.cfg||{});
+/* ---- comptes : identifiant + mot de passe (empreinte SHA-256 salée, jamais le mot de passe en clair) ---- */
+const normId=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9.]+/g,'').replace(/^\.+|\.+$/g,'');
+const fullName=x=>[x.name,x.last].filter(Boolean).join(' ');
+const loginOf=x=>x.login||normId(x.name);
+function suggestLogin(first,last,selfId){const base=normId(first)||'employe',taken=new Set(all('s:').filter(x=>x.id!==selfId&&!x._del).map(loginOf));let c=base;if(taken.has(c)&&last)c=base+'.'+normId(last);let n=2;while(taken.has(c))c=base+(n++);return c}
+function genPw(){const C='bcdfghjkmnprstvz',V='aeiou',r=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};let w='';for(let i=0;i<2;i++)w+=C[r(C.length)]+V[r(V.length)];return w+'-'+String(1000+r(9000))}
+async function pwHash(pw,salt){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'|ccn|'+pw));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function makePw(pw){const a=new Uint8Array(12);crypto.getRandomValues(a);const salt=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');return {s:salt,h:await pwHash(pw,salt),t:Date.now()}}
+const hasPw=x=>!!(x&&((x.pw&&x.pw.h)||x.pin));
 function me(){const id=ls.get('ccn_me',null);const s=id&&DB['s:'+id];return s&&!s._del&&s.active!==false?s:null}
 const isPatron=()=>{const m=me();return !!m&&m.role==='patron'};
 const bossName=()=>{const p=all('s:').find(s=>s.role==='patron'&&s.active!==false);return p?p.name:'Patron'};
@@ -847,7 +869,7 @@ const empty=(ico,t,sub,o={})=>`<div class="es${o.ok?' ok':''}"><span class="eico
 function cols(html,cls=''){const parts=html.split(/(?=<div class="gt">)/);const head=parts[0].startsWith('<div class="gt">')?'':parts.shift();return head+`<div class="cols ${cls}">${parts.map(x=>`<div class="blk">${x}</div>`).join('')}</div>`}
 
 /* ================= Connexion ================= */
-function viewLogin(){const st=staff();return `<div class="login"><div class="in">${markHTML()}<h1>${brandH1()}</h1>${brandTag()?`<p class="tag">${esc(brandTag())}</p>`:'<div style="height:28px"></div>'}${st.length?`<h2>Qui travaille sur ce téléphone ?</h2><div class="people">${st.map(s=>`<button class="person" onclick="App.login('${s.id}')">${avatar(s)}<span><b>${esc(s.name)}</b><small>${s.role==='patron'?'Patron':'Employé'}</small></span></button>`).join('')}</div>`:'<p class="tag">Chargement des données de l\'équipe…</p>'}<div class="alts">${Sync.on()?'':`<button class="alt" onclick="App.syncSetup()">${ic('link')}J'ai reçu un lien d'installation</button>`}<button class="alt2" onclick="Guide.open()">${ic('book')}Comment ça marche ?</button></div></div><div class="ridges" style="color:#24405A">${RIDGE}</div></div>`}
+function viewLogin(){const st=staff();return `<div class="login"><div class="in">${markHTML()}<h1>${brandH1()}</h1>${brandTag()?`<p class="tag">${esc(brandTag())}</p>`:'<div style="height:28px"></div>'}${st.length?`<form class="lform" onsubmit="event.preventDefault();App.signIn()" autocomplete="on"><h2>Connexion</h2><label class="lf"><span>Identifiant</span><input id="l_u" class="inp" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Ton prénom, en minuscules" value="${esc(ls.get('ccn_lastlogin','')||'')}"></label><label class="lf"><span>Mot de passe</span><span class="pwrap"><input id="l_p" class="inp" type="password" name="password" autocomplete="current-password" enterkeyhint="go"><button type="button" class="eye" aria-label="Afficher le mot de passe" onclick="const p=$('#l_p');p.type=p.type==='password'?'text':'password';this.innerHTML=ic(p.type==='password'?'eye':'eyeoff')">${ic('eye')}</button></span></label><p class="lerr" id="l_e" role="alert"></p><button class="btn white block" type="submit" id="l_go">${ic('login')}Se connecter</button><p class="lhelp">Tes codes te sont donnés par ${esc(bossName())}. Tu restes connecté sur ce téléphone jusqu'à ce que tu te déconnectes.</p></form>`:'<p class="tag">Chargement des données de l\'équipe…</p>'}<div class="alts">${Sync.on()?'':`<button class="alt" onclick="App.syncSetup()">${ic('link')}J'ai reçu un lien d'installation</button>`}<button class="alt2" onclick="Guide.open()">${ic('book')}Comment ça marche ?</button></div></div><div class="ridges" style="color:#24405A">${RIDGE}</div></div>`}
 
 /* ================= Ma journée ================= */
 function viewToday(){const c=conf(),t=todayStr(),hol=holidayName(t),m=me(),day=DB[dayKey(t,m.id)];
@@ -1069,8 +1091,8 @@ function viewSettings(){const c=conf(),m=me(),P=isPatron(),on=Sync.on();
  <div class="gt">Aide</div>
  <div class="group">${cell({ico:'book',tone:'green',t:"Guide de l'application",s:(ls.get('ccn_guide_seen',0)?'':'<b style="display:inline;font-size:inherit;color:var(--amber)">Nouveau</b> · ')+'Tout expliquer, pas à pas',on:'Guide.open()',chev:1})}</div>
  <div class="gt">Mon profil</div>
- <div class="group"><button class="cell" onclick="App.photoSheet('${m.id}')">${avatar(m)}<span class="txt"><b>${esc(m.name)}</b><small>${P?'Patron':'Employé'}, ${m.photo?'changer la photo':'ajouter une photo'}</small></span><span class="chev">${ic('camera')}</span></button>
-  ${cell({ico:'logout',tone:'grey',t:"Changer d'utilisateur",on:'App.logout()',chev:1})}
+ <div class="group"><button class="cell" onclick="App.photoSheet('${m.id}')">${avatar(m)}<span class="txt"><b>${esc(fullName(m))}</b><small>${P?'Patron':'Employé'} · ${esc(loginOf(m))}, ${m.photo?'changer la photo':'ajouter une photo'}</small></span><span class="chev">${ic('camera')}</span></button>
+  ${cell({ico:'key',tone:'grey',t:'Changer mon mot de passe',on:'App.myPw()',chev:1})}${cell({ico:'logout',tone:'grey',t:'Se déconnecter',on:'App.logout()',chev:1})}
    ${cell({ico:'bell',tone:Push.state()==='on'?'green':'amber',t:'Notifications',s:Push.line(),on:'App.pushSetup()',chev:1})}
   ${cell({ico:'nav',t:'Application GPS',v:NAVNAME[myNav()],on:'App.pickNav()',chev:1})}
   ${cell({ico:'moon',t:'Apparence',v:THEMES[themePref()],on:'App.pickTheme()',chev:1})}</div>`;
@@ -1225,10 +1247,19 @@ const Chat={
 const App={
  tab(t){S.tab=t;S.selOpen=false;window.scrollTo(0,0);render()},
  close(){$('#modal').innerHTML='';document.body.classList.remove('noscroll');if(S.dirty){S.dirty=false;render()}},
- login(id){const s=DB['s:'+id];if(s&&s.pin){sheet(`<h2>Bonjour ${esc(s.name)}</h2><p>Entre ton mot de passe (${s.pin.length} chiffres)</p>`,`<div class="pinpad"><input id="pin" class="inp tnum" type="password" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="if(event.key==='Enter')App.checkPin('${id}')" oninput="if(this.value.length===${s.pin.length})App.checkPin('${id}')"></div><button class="btn primary block" onclick="App.checkPin('${id}')">Valider</button>`);setTimeout(()=>{const p=$('#pin');if(p)p.focus()},200)}else this.setMe(id)},
- checkPin(id){const p=$('#pin');if(p.value===DB['s:'+id].pin){this.close();this.setMe(id)}else{p.value='';toast('Mot de passe incorrect, réessaie')}},
+ async signIn(){const u=normId($('#l_u').value),p=$('#l_p').value,err=t=>{const e=$('#l_e');if(e)e.textContent=t;const q=$('#l_p');if(q){q.value='';q.focus()}};
+  if(!u)return err('Entre ton identifiant');
+  const cands=all('s:').filter(x=>!x._del&&(loginOf(x)===u||normId(x.name)===u||normId(fullName(x))===u.replace(/\./g,'')));
+  if(!cands.length)return err('Identifiant inconnu. Vérifie l\'orthographe ou demande à '+bossName()+'.');
+  if(!p)return err('Entre ton mot de passe');
+  let ok=null;for(const x of cands){if(x.pw&&x.pw.h){if(await pwHash(p,x.pw.s)===x.pw.h){ok=x;break}}else if(x.pin&&p===x.pin){ok=x;break}}
+  if(!ok){const nopw=cands.every(x=>!hasPw(x));return err(nopw?'Ton compte n\'a pas encore de mot de passe. Demande à '+bossName()+' de te créer tes codes.':'Mot de passe incorrect, réessaie.')}
+  if(ok.active===false)return err('Ce compte est désactivé. Parle-en à '+bossName()+'.');
+  if(!ok.pw&&ok.pin){const pw=await makePw(ok.pin),y={...ok,pw};delete y.pin;put('s:'+ok.id,y)}
+  ls.set('ccn_lastlogin',loginOf(ok));this.setMe(ok.id)},
+ login(id){this.setMe(id)},
  setMe(id){Chat.reset();ls.set('ccn_me',id);S.tab='today';render();watchChat();Chat.beat();Push.sync(true);runGo()},
- logout(){Push.unlink();Chat.reset();ls.set('ccn_me',null);render()},
+ logout(){Push.unlink();Chat.reset();ls.set('ccn_me',null);render();setTimeout(()=>{const p=$('#l_p');if(p&&$('#l_u').value)p.focus()},100)},
  pickNav(){sheet('<h2>Application GPS</h2><p>Utilisée par le bouton Itinéraire</p>',`<div class="group">${Object.entries(NAVNAME).map(([k,l])=>cell({ico:k===myNav()?'checkc':'nav',tone:k===myNav()?'green':'grey',t:l,on:`App.setNav('${k}')`})).join('')}</div>`)},
  setNav(k){ls.set('ccn_nav',k);this.close();render();toast('Application GPS : '+NAVNAME[k])},
  pickTheme(){const cur=themePref(),I={auto:'phone',light:'sun',dark:'moon'},T={auto:'Suit le réglage de ton téléphone',light:'Fond clair',dark:'Fond sombre, plus reposant le soir'};sheet('<h2>Apparence</h2><p>Ce choix est gardé sur ce téléphone</p>',`<div class="group">${Object.entries(THEMES).map(([k,l])=>cell({ico:k===cur?'checkc':I[k],tone:k===cur?'green':'grey',t:l,s:T[k],on:`App.setTheme('${k}')`})).join('')}</div>`)},
@@ -1435,12 +1466,30 @@ const App={
   coAccent(k){S.coAccent=k;document.querySelectorAll('.accents .acc').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})},
   saveCompany(){const g=i=>($('#'+i).value||'').trim(),mail=g('co_m'),si=g('co_s').replace(/[\s.]/g,'');if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return toast("L'adresse e-mail n'est pas valide");if(si&&!/^\d{14}$/.test(si))return toast('Le SIRET doit faire 14 chiffres');
    const siret=si?si.replace(/^(\d{3})(\d{3})(\d{3})(\d{5})$/,'$1 $2 $3 $4'):'',logo=S.coLogo===undefined?conf().coLogo:S.coLogo,n={...conf(),coName:g('co_n'),coTag:g('co_t'),coAddr:g('co_a'),coTel:g('co_p'),coMail:mail,coSiret:siret,accent:S.coAccent||'lac'};if(logo)n.coLogo=logo;else delete n.coLogo;put('cfg',n);this.close();toast('Entreprise enregistrée')},
-  staffList(){sheet('<h2>Équipe</h2><p>Touche une personne pour la modifier</p>',`<div class="group">${all('s:').map(s=>`<button class="cell" onclick="App.editStaff('${s.id}')">${avatar(s,'s')}<span class="txt"><b>${esc(s.name)}</b><small>${s.role==='patron'?'Patron':'Employé'}${s.pin?', mot de passe':''}${s.active===false?', désactivé':''}</small></span><span class="chev">${ic('right')}</span></button>`).join('')}</div><button class="btn block" style="margin-top:12px" onclick="App.editStaff('')">${ic('plus')}Ajouter une personne</button>`)},
- editStaff(id){const s=id?DB['s:'+id]:{name:'',role:'employe',pin:'',color:COLORS[all('s:').length%COLORS.length],active:true};S.pickColor=s.color;
-  sheet(`<h2>${id?esc(s.name):'Nouvelle personne'}</h2>`,`${id?`<div class="group" style="margin-top:6px"><button class="cell" onclick="App.photoSheet('${id}')">${avatar(s,'s')}<span class="txt"><b>Photo de profil</b><small>${s.photo?'Changer ou retirer':'Ajouter une photo'}</small></span><span class="chev">${ic('right')}</span></button></div>`:''}<label class="field"><span>Prénom</span><input id="s_n" class="inp" value="${esc(s.name)}"></label><label class="field"><span>Rôle</span><select id="s_r" class="inp"><option value="employe" ${s.role!=='patron'?'selected':''}>Employé</option><option value="patron" ${s.role==='patron'?'selected':''}>Patron, voit toute l'équipe</option></select></label><label class="field"><span>Mot de passe (facultatif, 4 à 6 chiffres)</span><input id="s_p" class="inp tnum" inputmode="numeric" maxlength="6" value="${esc(s.pin||'')}"></label><div class="field"><span>Couleur</span><div class="colors">${COLORS.map(c=>`<button style="background:${c}" class="${c===s.color?'on':''}" aria-label="Couleur" onclick="S.pickColor='${c}';document.querySelectorAll('.colors button').forEach(b=>b.classList.remove('on'));this.classList.add('on')"></button>`).join('')}</div></div>${id?`<label class="toggle" style="margin-top:16px"><input id="s_a" type="checkbox" ${s.active!==false?'checked':''}>Compte actif</label>`:''}<button class="btn primary block" style="margin-top:18px" onclick="App.saveStaff('${id}')">Enregistrer</button>`)},
- saveStaff(id){const n=$('#s_n').value.trim();if(!n)return toast('Le prénom est obligatoire');const p=$('#s_p').value.trim();if(p&&!/^\d{4,6}$/.test(p))return toast('Le mot de passe doit faire 4 à 6 chiffres');const old=id?DB['s:'+id]:{};id=id||'s'+uid();const role=$('#s_r').value;
+  staffList(){const L=all('s:').filter(x=>!x._del).sort((a,b)=>(a.role==='patron'?-1:0)-(b.role==='patron'?-1:0)||a.name.localeCompare(b.name,'fr'));
+  sheet('<h2>Équipe et comptes</h2><p>Crée un compte pour chaque employé : il se connecte avec son identifiant et son mot de passe</p>',`<div class="group">${L.map(x=>`<button class="cell" onclick="App.editStaff('${x.id}')">${avatar(x,'s')}<span class="txt"><b>${esc(fullName(x))}</b><small>${x.role==='patron'?'Patron':'Employé'} · <span class="tnum">${esc(loginOf(x))}</span>${x.active===false?' · désactivé':''}</small></span>${hasPw(x)?'':'<span class="badge amber">Codes à créer</span>'}<span class="chev">${ic('right')}</span></button>`).join('')}</div><button class="btn primary block" style="margin-top:12px" onclick="App.editStaff('')">${ic('plus')}Créer un compte employé</button>`)},
+ editStaff(id){const x=id?DB['s:'+id]:{name:'',last:'',role:'employe',color:COLORS[all('s:').length%COLORS.length],active:true};S.pickColor=x.color;S.newPw=id?'':genPw();
+  sheet(`<h2>${id?esc(fullName(x)):'Nouveau compte'}</h2>${id?'':'<p>Prénom, nom, puis les codes de connexion</p>'}`,`${id?`<div class="group" style="margin-top:6px"><button class="cell" onclick="App.photoSheet('${id}')">${avatar(x,'s')}<span class="txt"><b>Photo de profil</b><small>${x.photo?'Changer ou retirer':'Ajouter une photo'}</small></span><span class="chev">${ic('right')}</span></button></div>`:''}
+  <div class="cols"><label class="field"><span>Prénom</span><input id="s_n" class="inp" autocomplete="off" value="${esc(x.name)}" oninput="App.stLogin('${id}')"></label><label class="field"><span>Nom</span><input id="s_l" class="inp" autocomplete="off" value="${esc(x.last||'')}" oninput="App.stLogin('${id}')"></label></div>
+  <label class="field"><span>Identifiant de connexion</span><input id="s_u" class="inp tnum" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" value="${esc(id?loginOf(x):'')}" oninput="this.dataset.touched=1"></label>
+  <div class="field"><span>Mot de passe${id&&hasPw(x)?' (laisser vide pour garder l\'actuel)':''}</span><div class="pwgen"><input id="s_p" class="inp tnum" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="new-password" value="${esc(S.newPw)}" placeholder="${id&&hasPw(x)?'Inchangé':'4 caractères minimum'}"><button type="button" class="btn" onclick="$('#s_p').value=genPw()">${ic('refresh')}Aléatoire</button></div></div>
+  <label class="field"><span>Rôle</span><select id="s_r" class="inp"><option value="employe" ${x.role!=='patron'?'selected':''}>Employé</option><option value="patron" ${x.role==='patron'?'selected':''}>Patron, voit toute l'équipe</option></select></label>
+  <div class="field"><span>Couleur</span><div class="colors">${COLORS.map(c=>`<button style="background:${c}" class="${c===x.color?'on':''}" aria-label="Couleur" onclick="S.pickColor='${c}';document.querySelectorAll('.colors button').forEach(b=>b.classList.remove('on'));this.classList.add('on')"></button>`).join('')}</div></div>
+  ${id?`<label class="toggle" style="margin-top:16px"><input id="s_a" type="checkbox" ${x.active!==false?'checked':''}>Compte actif (peut se connecter)</label>`:''}<button class="btn primary block" style="margin-top:18px" onclick="App.saveStaff('${id}')">${id?'Enregistrer':'Créer le compte'}</button>`);
+  if(!id)setTimeout(()=>{const n=$('#s_n');if(n)n.focus()},250)},
+ stLogin(id){const u=$('#s_u');if(!u||u.dataset.touched)return;u.value=suggestLogin($('#s_n').value,$('#s_l').value,id)},
+ async saveStaff(id){const n=$('#s_n').value.trim(),l=$('#s_l').value.trim();if(!n)return toast('Le prénom est obligatoire');
+  const u=normId($('#s_u').value||suggestLogin(n,l,id));if(u.length<2)return toast("L'identifiant doit faire au moins 2 lettres");
+  if(all('s:').some(x=>x.id!==id&&!x._del&&loginOf(x)===u))return toast('Cet identifiant est déjà pris, choisis-en un autre');
+  const p=$('#s_p').value.trim(),old=id?DB['s:'+id]:{};if(!id&&!p)return toast('Choisis un mot de passe');if(p&&p.length<4)return toast('Le mot de passe doit faire au moins 4 caractères');
+  const isNew=!id;id=id||'s'+uid();const role=$('#s_r').value;
   if(old.role==='patron'&&role!=='patron'&&all('s:').filter(s=>s.role==='patron'&&s.active!==false).length<2)return toast('Il faut garder au moins un patron');
-  put('s:'+id,{...old,id,name:n,role,pin:p,color:S.pickColor||COLORS[0],active:$('#s_a')?$('#s_a').checked:true});this.close();toast('Enregistré')},
+  const y={...old,id,name:n,last:l,login:u,role,color:S.pickColor||COLORS[0],active:$('#s_a')?$('#s_a').checked:true};if(p){y.pw=await makePw(p);delete y.pin}
+  put('s:'+id,y);if(p)this.showCodes(id,p,isNew);else{this.close();toast('Enregistré')}},
+ showCodes(id,p,isNew){const x=DB['s:'+id],txt=`Bonjour ${x.name}, voici tes codes pour l'appli ${brandName()} :\nIdentifiant : ${loginOf(x)}\nMot de passe : ${p}\nAppli : ${location.href.split(/[?#]/)[0]}`;S.codesTxt=txt;
+  sheet(`<h2>${isNew?'Compte créé':'Nouveau mot de passe'}</h2><p>À transmettre à ${esc(x.name)}. Le mot de passe ne sera plus affiché ensuite.</p>`,`<div class="codes"><div><small>Identifiant</small><b class="tnum">${esc(loginOf(x))}</b></div><div><small>Mot de passe</small><b class="tnum">${esc(p)}</b></div></div><div class="btnrow">${navigator.share?`<button class="btn" onclick="navigator.share({text:S.codesTxt}).catch(()=>{})">${ic('share')}Envoyer</button>`:''}<button class="btn" onclick="copyText(S.codesTxt,'Codes copiés')">${ic('copy')}Copier</button></div><button class="btn primary block" style="margin-top:14px" onclick="App.staffList()">Terminé</button>`)},
+ myPw(){sheet('<h2>Changer mon mot de passe</h2>',`<label class="field"><span>Mot de passe actuel</span><input id="mp_o" class="inp" type="password" autocomplete="current-password"></label><label class="field"><span>Nouveau mot de passe</span><input id="mp_n" class="inp" type="password" autocomplete="new-password" placeholder="4 caractères minimum"></label><button class="btn primary block" style="margin-top:16px" onclick="App.myPwSave()">Enregistrer</button>`)},
+ async myPwSave(){const m=me(),o=$('#mp_o').value,n=$('#mp_n').value.trim();const okOld=m.pw&&m.pw.h?await pwHash(o,m.pw.s)===m.pw.h:(m.pin?o===m.pin:true);if(!okOld)return toast('Mot de passe actuel incorrect');if(n.length<4)return toast('Le nouveau mot de passe doit faire au moins 4 caractères');const y={...m,pw:await makePw(n)};delete y.pin;put('s:'+m.id,y);this.close();toast('Mot de passe changé')},
  /* synchronisation */
  syncSetup(){const on=Sync.on();if(on){sheet('<h2>Base équipe</h2><p>Connectée à Supabase</p>',`<div class="group">${cell({ico:'db',tone:'green',t:'Projet',s:esc(String(cfg.url).replace('https://',''))})}${cell({ico:'refresh',t:'Synchroniser maintenant',on:'App.close();App.syncNow()'})}${isPatron()?cell({ico:'link',t:"Copier le lien d'installation",s:'À envoyer en privé, il contient la clé de l\'équipe',on:'App.copyInvite()'}):''}${cell({ico:'logout',tone:'red',t:'Déconnecter ce téléphone',cls:'danger',on:'App.syncOff()'})}</div>`);return}
   S.viaLink=false;sheet("<h2>Connecter la base équipe</h2><p>Pour que le patron suive tout le monde en direct</p>",`<label class="field"><span>Tu as reçu un lien d'installation ?</span><input id="sl" class="inp" placeholder="Colle le lien ici" autocapitalize="off" autocorrect="off" spellcheck="false" oninput="App.fromLink(this.value)"></label><p class="mut xs" style="margin:-4px 0 16px">Sinon, suis les étapes ci-dessous.</p><ol class="steps"><li>Crée un projet gratuit sur supabase.com.</li><li>Choisis un code équipe secret ci-dessous.</li><li>Copie le script, colle-le dans SQL Editor puis appuie sur Run.</li><li>Dans Project Settings puis API, copie l'adresse du projet et la clé publique.</li></ol>
@@ -1484,7 +1533,7 @@ const GUIDE_GO={
  notif:['Notifications',()=>App.pushSetup()],
  replace:['Remplacer une absence',()=>App.replace(),1],
  msg:["Message à l'équipe",()=>App.editMsg(),1],
- staff:["Équipe et mots de passe",()=>App.staffList(),1],
+ staff:["Équipe et comptes",()=>App.staffList(),1],
  company:['Entreprise',()=>App.company(),1],
  photo:['Ma photo',()=>App.photoSheet(me().id)],
  hours:['Horaires et pause',()=>App.editHours(),1],
@@ -1502,10 +1551,10 @@ function guideData(){const B=esc(bossName());return [
  ['tip',`Si le réseau coupe pendant que l'appli est ouverte, tes actions sont gardées sur le téléphone et envoyées dès que la connexion revient.`]
 ],go:['today','copros']},
 
-{id:'profile',ico:'user',tone:'',who:'all',t:'Se connecter et changer de profil',s:'Qui travaille sur ce téléphone',b:[
- ['p',`Au démarrage, l'appli demande <b>Qui travaille sur ce téléphone ?</b> Touche ton prénom. Si ton profil a un mot de passe (4 à 6 chiffres), entre-le : il se valide tout seul quand tu tapes le dernier chiffre.`],
- ['p',`Ton profil reste mémorisé sur ce téléphone. Pour en changer (téléphone partagé, par exemple) : <b>Plus</b>, puis <b>Changer d'utilisateur</b>.`],
- ['ul',[`Les mots de passe se donnent ou se changent dans <b>Plus</b>, <b>Équipe</b> (par ${B}).`,`Dans l'Historique, un employé voit ses propres journées ; le patron voit toute l'équipe.`]]
+{id:'profile',ico:'user',tone:'',who:'all',t:'Se connecter à son compte',s:'Identifiant et mot de passe donnés par le patron',b:[
+ ['p',`Après le chargement, l'appli affiche la page de <b>Connexion</b>. Entre ton <b>identifiant</b> (souvent ton prénom, par exemple « laurent ») et ton <b>mot de passe</b>, puis <b>Se connecter</b> : tu arrives directement sur ton compte. L'œil à droite du champ affiche le mot de passe pendant que tu le tapes.`],
+ ['p',`Tu restes connecté sur ce téléphone, même après l'avoir éteint. Pour sortir (téléphone partagé, par exemple) : <b>Plus</b>, puis <b>Se déconnecter</b>. Ton identifiant reste prérempli la fois suivante.`],
+ ['ul',[`Tes codes te sont donnés par ${B}, qui crée un compte pour chaque employé dans <b>Plus</b>, <b>Équipe et comptes</b>.`,`<b>Changer mon mot de passe</b>, dans <b>Plus</b> : ton mot de passe actuel, puis le nouveau (4 caractères minimum).`,`Les mots de passe ne sont jamais enregistrés en clair : même ${B} ne peut pas relire le tien, il peut seulement en créer un nouveau.`,`Dans l'Historique, un employé voit ses propres journées ; le patron voit toute l'équipe.`]]
 ],go:['set']},
 
 {id:'day',ico:'cal',tone:'',who:'all',t:'Ma journée',s:"L'écran d'accueil de chaque matin",b:[
@@ -1707,7 +1756,7 @@ function guideData(){const B=esc(bossName());return [
 {id:'manage',ico:'sliders',tone:'',who:'boss',t:'Gestion : message, équipe, horaires',s:'Les réglages du patron',b:[
  ['ul',[
   `<b>Message à l'équipe</b> : un texte affiché en haut de l'écran de chaque employé (« Demain on commence par Formiguères »). <b>Publier</b> ou <b>Retirer</b>.`,
-  `<b>Équipe</b> : ajoute ou modifie une personne : prénom, rôle (Employé ou Patron), mot de passe facultatif de 4 à 6 chiffres, couleur, compte actif ou non. Il faut garder au moins un patron.`,
+  `<b>Équipe et comptes</b> : <b>Créer un compte employé</b> avec son prénom et son nom. L'identifiant est proposé tout seul (le prénom, ou prénom.nom si le prénom est déjà pris) et un <b>mot de passe aléatoire</b> est prêt : garde-le, tape le tien, ou touche <b>Aléatoire</b> pour en tirer un autre. Après <b>Créer le compte</b>, les codes s'affichent une seule fois : <b>Envoyer</b> (SMS, WhatsApp…) ou <b>Copier</b>. Pour un oubli, ouvre la personne et tape un nouveau mot de passe. Tu peux aussi changer le rôle, la couleur, ou désactiver un compte. Il faut garder au moins un patron. La mention <b>Codes à créer</b> signale un compte qui ne peut pas encore se connecter.`,
   `<b>Entreprise</b> : logo, nom, slogan, adresse, téléphone, e-mail, SIRET et <b>couleur de l'appli</b> (six choix). Le nom et la couleur s'appliquent chez toute l'équipe, et ces informations forment l'en-tête des rapports PDF. Le logo ne change pas l'icône d'une appli déjà installée sur l'écran d'accueil.`,
   `<b>Horaires et pause</b> : début et fin de journée, pause normale et pause des jours fériés, durée par copro, trajet entre deux copros, et la liste des <b>tâches par défaut</b> (une par ligne).`,
   `Les valeurs propres à une copro (durée, fréquence, tâches) passent avant ces réglages généraux.`]]
@@ -1716,7 +1765,7 @@ function guideData(){const B=esc(bossName());return [
 {id:'me',ico:'moon',tone:'',who:'all',t:'Mon profil, GPS et apparence',s:'Réglages personnels de ce téléphone',b:[
  ['ul',[
   `<b>Ma photo</b> : touche ta ligne sous « Mon profil » pour ajouter ou changer ta photo (un portrait carré fonctionne le mieux). Elle remplace tes initiales et toute l'équipe la voit.`,
-  `<b>Changer d'utilisateur</b> : revient à l'écran de choix du profil.`,
+  `<b>Changer mon mot de passe</b> et <b>Se déconnecter</b> : voir « Se connecter à son compte ».`,
   `<b>Application GPS</b> : Google Maps, Waze ou Plans. Tous les boutons <b>Itinéraire</b> l'utilisent.`,
   `<b>Apparence</b> : Automatique (suit ton téléphone), Clair ou Sombre. Le choix est gardé sur ce téléphone. Le mode sombre repose les yeux le soir ; la carte s'assombrit aussi.`,
    `<b>Notifications</b> : active les alertes sur l'écran de ton téléphone (voir « Notifications sur le téléphone »).`]]
@@ -1750,7 +1799,8 @@ function guideData(){const B=esc(bossName());return [
   [`Je ne vois pas les changements des autres.`,`Regarde le nuage en haut : s'il est rouge, tu es hors ligne. Touche-le puis <b>Synchroniser maintenant</b>.`],
   [`J'ai terminé une copro par erreur.`,`Touche sa ligne dans le programme, puis <b>Remettre « à faire »</b>.`],
   [`J'ai reporté une copro par erreur.`,`Touche la ligne « Reportée », puis <b>Remettre au programme</b>.`],
-  [`J'ai oublié mon mot de passe.`,`${B} peut le changer ou l'enlever dans <b>Plus</b>, <b>Équipe</b>.`],
+  [`J'ai oublié mon mot de passe.`,`${B} t'en crée un nouveau dans <b>Plus</b>, <b>Équipe et comptes</b> : il ouvre ton nom et tape un nouveau mot de passe.`],
+  [`L'appli dit « Ton compte n'a pas encore de mot de passe ».`,`${B} doit d'abord te créer tes codes dans <b>Plus</b>, <b>Équipe et comptes</b>.`],
   [`L'appli s'ouvre-t-elle sans réseau ?`,`Oui, une fois qu'elle a été ouverte au moins une fois avec du réseau sur ce téléphone : tu retrouves ton programme même dans une cave ou un parking. Tes changements partent dès que le réseau revient (le nuage repasse au vert). La carte et les photos des copros ont besoin du réseau.`],
   [`La carte ne s'affiche pas.`,`Elle a besoin d'internet. Vérifie aussi que les copros ont une position GPS (fiche, <b>Enregistrer ma position</b>).`],
   [`L'appli ne trouve pas ma position.`,`Autorise la localisation pour Safari ou pour l'appli dans les réglages de l'iPhone, puis réessaie.`],
@@ -1891,7 +1941,7 @@ function swMessages(){try{if(!('serviceWorker' in navigator))return;navigator.se
 /* ================= Démarrage ================= */
 function parseSetupHash(){const m=location.hash.match(/setup=([^&]+)/);if(!m)return;try{const c=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));if(c.url&&c.key&&c.team){const same=Sync.on()&&cfg.url===c.url&&cfg.key===c.key&&cfg.team===c.team;if(!same){cfg=c;ls.set('ccn_cfg',cfg);ls.set('ccn_off',0);DB={};pending={};lastSync=null;ls.set('ccn_last',null);ls.set('ccn_pending',{});saveCache()}ls.set('ccn_me',null);S.bootMsg="Appli connectée, choisis ton profil"}}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
 function touchIcon(){try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');if(!x)return;const lg=conf().coLogo;if(lg){const im=new Image();im.onload=()=>{try{x.fillStyle='#fff';x.fillRect(0,0,180,180);const k=Math.min(148/im.width,148/im.height);x.drawImage(im,(180-im.width*k)/2,(180-im.height*k)/2,im.width*k,im.height*k);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}};im.src=lg;return}x.fillStyle='#1F5F8B';x.fillRect(0,0,180,180);const k=180/48;x.fillStyle='#fff';x.beginPath();[[5,37],[18.5,17],[26,27.5],[31.5,20],[43,37]].forEach(([a,b],i)=>i?x.lineTo(a*k,b*k):x.moveTo(a*k,b*k));x.closePath();x.fill();x.strokeStyle='#2E7D5B';x.lineWidth=3.4*k;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(14.5*k,30.5*k);x.lineTo(18.7*k,34.7*k);x.lineTo(28*k,24.7*k);x.stroke();const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}}
-const APP_VERSION='3.13.0';
+const APP_VERSION='3.14.0';
 /* Version 3.5 : sur les anciennes données, le profil « Patron » devient « Simon » avec son mot de passe */
 function migrateBoss(){const s=DB['s:patron'];if(!s||s._del||s.role!=='patron'||s.name!=='Patron'||s.pin)return;putMany([['s:patron',{...s,name:'Simon',pin:'12345'}]],true)}
 const SPLASH_T0=Date.now();
