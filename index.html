@@ -580,6 +580,30 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 .acc svg.i{width:20px;height:20px;stroke-width:3;opacity:0}
 .acc.on{box-shadow:0 0 0 2.5px var(--ink)}
 .acc.on svg.i{opacity:1}
+
+html.navon,html.navon body{overflow:hidden;overscroll-behavior:none}
+.navv{position:fixed;inset:0;z-index:150;background:#0F1720;color:#fff;--nav-bg:#13324F;font-family:var(--font)}
+.navv [hidden]{display:none!important}
+.navmap{position:absolute;inset:0}.navmap .mapboxgl-ctrl-bottom-right,.navmap .mapboxgl-ctrl-bottom-left{bottom:calc(150px + env(safe-area-inset-bottom))}
+.nomap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 30px;text-align:center;background:linear-gradient(#13324F,#0F1720);color:#D5E0EA}.nomap .i{width:48px;height:48px;opacity:.6}.nomap span{font-weight:600}.nomap small{color:#9FB2C3}
+.nbanner{position:absolute;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--r-lg);background:var(--nav-bg);box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:3}
+.nmi{flex:none;width:58px;height:58px;color:#fff}.nmi .mi{width:100%;height:100%}
+.ntx{min-width:0;display:flex;flex-direction:column}.ntx b{font-size:30px;line-height:1.05;font-weight:700;letter-spacing:-.02em}.ntx span{font-size:var(--fs-5);font-weight:600;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:#E3ECF4}
+.nthen{position:absolute;left:10px;top:calc(104px + env(safe-area-inset-top));display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:0 0 var(--r) var(--r);background:#0B2236;z-index:2;font-weight:600;font-size:var(--fs-3)}.nthen .mi{width:24px;height:24px}
+.nside{position:absolute;right:10px;top:calc(124px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:10px;z-index:3}
+.nbtn{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#1B2B3A;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}.nbtn .i{width:22px;height:22px}
+.nrecenter{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(170px + env(safe-area-inset-bottom));z-index:3;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:0;border-radius:var(--r-pill);background:#fff;color:#1B2B3A;font-weight:700;font-size:var(--fs-4);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.nspeed{position:absolute;left:12px;bottom:calc(166px + env(safe-area-inset-bottom));z-index:3;width:62px;height:62px;border-radius:50%;background:#fff;color:#1B2B3A;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}.nspeed b{font-size:22px;line-height:1}.nspeed small{font-size:11px;color:#4F5F6F}
+.nbottom{position:absolute;left:0;right:0;bottom:0;z-index:3;background:var(--bg);color:var(--ink);border-radius:var(--r-xl) var(--r-xl) 0 0;padding:14px 18px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+.neta{display:flex;align-items:center;gap:6px}.neta>div{flex:1;display:flex;flex-direction:column}.neta b{font-size:var(--fs-7);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.neta>div:first-child b{color:var(--pine)}.neta small{color:var(--mut);font-size:var(--fs-2)}
+.nquit{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer}.nquit .i{width:24px;height:24px}
+.ndest{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:var(--fs-3)}.ndn{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nalt{display:flex;gap:4px;flex:none}.nalt a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--lake);font-weight:600;text-decoration:none}
+.narr{position:absolute;left:0;right:0;bottom:0;z-index:4;background:#13324F;color:#fff;border-radius:var(--r-xl) var(--r-xl) 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;box-shadow:0 -8px 30px rgba(0,0,0,.4);animation:up .25s ease-out}
+.narr-in{display:flex;align-items:center;gap:14px;margin-bottom:4px}.narr-in .mi,.narr-in>.i{flex:none;width:46px;height:46px;color:#7FD3A8}.narr-in.warn>.i{color:#F7C46C}.narr-in b{display:block;font-size:var(--fs-6)}.narr-in span{color:#D5E0EA;font-size:var(--fs-4);line-height:1.4}
+.narr .btn{min-height:52px;justify-content:center}.narr .btn.ghost{background:rgba(0,0,0,.22);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.ndpin{display:flex;flex-direction:column;align-items:center;color:#E5533D;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}.ndpin .mi{width:40px;height:40px;--nav-bg:#fff}.ndpin span{background:#fff;color:#1B2B3A;font:600 13px var(--font);padding:4px 9px;border-radius:999px;margin-bottom:2px;white-space:nowrap}
+.npuck{width:44px;height:44px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}.npuck svg{width:100%;height:100%}
+@media (min-width:900px){.nbanner{right:auto;width:440px}.nbottom,.narr{left:auto;right:16px;bottom:16px;width:420px;border-radius:var(--r-xl)}.nthen{left:10px}}
 </style>
 </head>
 <body>
@@ -601,7 +625,7 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 <script>
 'use strict';
 /* ================= Icônes ================= */
-const IC={eyeoff:'<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A9.8 9.8 0 0 1 12 5c5 0 8.7 4.3 9.8 7a12.6 12.6 0 0 1-2.9 3.9M6.6 6.6A12.7 12.7 0 0 0 2.2 12c1.1 2.7 4.8 7 9.8 7 1.7 0 3.2-.5 4.5-1.2"/>',login:'<path d="M15 3h3.5A1.5 1.5 0 0 1 20 4.5v15a1.5 1.5 0 0 1-1.5 1.5H15M10 17l5-5-5-5M15 12H3"/>',share:'<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/>',
+const IC={vol:'<path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/>',mute:'<path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>',eyeoff:'<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A9.8 9.8 0 0 1 12 5c5 0 8.7 4.3 9.8 7a12.6 12.6 0 0 1-2.9 3.9M6.6 6.6A12.7 12.7 0 0 0 2.2 12c1.1 2.7 4.8 7 9.8 7 1.7 0 3.2-.5 4.5-1.2"/>',login:'<path d="M15 3h3.5A1.5 1.5 0 0 1 20 4.5v15a1.5 1.5 0 0 1-1.5 1.5H15M10 17l5-5-5-5M15 12H3"/>',share:'<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/>',
  moon:'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
  book:'<path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z"/><path d="M12 6.5v13"/>',
  cal:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18M9 15l2 2 4-4"/>',
@@ -810,8 +834,8 @@ function navUrl(b,k){const has=b.lat!=null&&b.lng!=null,ll=`${b.lat},${b.lng}`;c
  if(k==='w')return has?`https://waze.com/ul?ll=${ll}&navigate=yes`:`https://waze.com/ul?q=${q}&navigate=yes`;
  if(k==='a')return has?`https://maps.apple.com/?daddr=${ll}`:`https://maps.apple.com/?daddr=${q}`;
  return has?`https://www.google.com/maps/dir/?api=1&destination=${ll}`:`https://www.google.com/maps/dir/?api=1&destination=${q}`}
-const myNav=()=>ls.get('ccn_nav','g');
-const NAVNAME={g:'Google Maps',w:'Waze',a:'Plans'};
+const myNav=()=>{const k=ls.get('ccn_nav',null),ok=typeof Nav!=='undefined'&&Nav.can();if(k==='c'||!k)return ok?'c':'g';return NAVNAME[k]?k:'g'};
+const NAVNAME={c:'GPS intégré',g:'Google Maps',w:'Waze',a:'Plans'};
 const THEMES={auto:'Automatique',light:'Clair',dark:'Sombre'};
 const themePref=()=>{const v=ls.get('ccn_theme','auto');return THEMES[v]?v:'auto'};
 const sysDark=()=>{try{return matchMedia('(prefers-color-scheme:dark)').matches}catch(e){return false}};
@@ -861,7 +885,7 @@ const brandH1=()=>brandName()===DEF_NAME?'Cap-Cer <span>Net</span>':esc(brandNam
 const wmHTML=()=>brandName()===DEF_NAME?'<span class="wm">Cap-Cer <span>Net</span></span>':`<span class="wm">${esc(brandName())}</span>`;
 const markHTML=()=>{const l=conf().coLogo;return l?`<img class="mark logo" src="${esc(l)}" alt="">`:MARK};
 function applyBrand(){const c=conf(),a=ACCENTS[c.accent]?c.accent:'lac',dk=document.documentElement.getAttribute('data-theme')==='dark',key=a+(dk?'k':'l')+brandName();if(applyBrand.k===key)return;applyBrand.k=key;const st=document.documentElement.style,P=['--lake','--lake-d','--lake-t','--lake-s'];if(a==='lac')P.forEach(p=>st.removeProperty(p));else{const v=ACCENTS[a][dk?'k':'l'];P.forEach((p,i)=>st.setProperty(p,v[i]))}document.title=brandName()}
-function setThemeColor(){const m=document.querySelector('meta[name="theme-color"]');if(!m)return;const dk=document.documentElement.getAttribute('data-theme')==='dark',c=(document.getElementById('splash')||!me())?'#1B2B3A':dk?'#0F1720':'#F5F7F9';if(m.getAttribute('content')!==c)m.setAttribute('content',c)}
+function setThemeColor(){const m=document.querySelector('meta[name="theme-color"]');if(!m)return;const dk=document.documentElement.getAttribute('data-theme')==='dark',c=(document.getElementById('splash')||!me()||document.getElementById('navv'))?'#1B2B3A':dk?'#0F1720':'#F5F7F9';if(m.getAttribute('content')!==c)m.setAttribute('content',c)}
 function brandSplash(){const n=$('#splash .sp-name'),t=$('#splash .sp-tag'),m=$('#splash .sp-mark');if(!n)return;const c=conf();if(c.coLogo&&m){const i=document.createElement('img');i.className='sp-mark logo';i.alt='';i.src=c.coLogo;m.replaceWith(i)}if(brandName()!==DEF_NAME)n.textContent=brandName();if(t&&(brandName()!==DEF_NAME||c.coTag))t.textContent=(c.coTag||'').trim()}
 const avCol={};
 function avColor(c){const k=String(c||'');if(avCol[k])return avCol[k];const m=/^#([0-9a-f]{6})$/i.exec(k);if(!m)return avCol[k]='#55606B';let r=parseInt(m[1].slice(0,2),16),g=parseInt(m[1].slice(2,4),16),b=parseInt(m[1].slice(4,6),16);const L=(r,g,b)=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
@@ -923,12 +947,167 @@ function planRow(r){if(r.pause)return `<div class="trow pause"><div class="tt tn
 /* ---- Tournée guidée : GPS d'une copro à la suivante ---- */
 function mates(d){const t=(d.team||[]).filter(id=>id!==d.staff&&DB['s:'+id]);return t.length?`<span class="mates">${ic('users')}Avec ${t.map(id=>esc(staffName(id))).join(', ')}</span>`:''}
 function nextTodo(d,skip){return d.items.findIndex((x,ix)=>ix!==skip&&x.status==='todo')}
-function tourHTML(d,i,b,doing){const nav=`<a class="btn ghost" href="${navUrl(b,myNav())}" target="_blank" rel="noopener">${ic('nav')}GPS</a>`;
- if(!d.dayStart)return `<button class="btn white block tour" onclick="App.startService()">${ic('play')}<span>Démarrer le service</span></button><p class="tourhint">Le GPS s'ouvre vers ${esc(b.label)}.</p><div class="btnrow">${nav}<button class="btn ghost" onclick="App.startDay()">${ic('clock')}Pointer sans GPS</button></div>`;
+function tourHTML(d,i,b,doing){const nav=`<a class="btn ghost" ${navAttrs(b)}>${ic('nav')}GPS</a>`;
+ if(!d.dayStart)return `<button class="btn white block tour" onclick="App.startService()">${ic('play')}<span>Démarrer le service</span></button><p class="tourhint">${myNav()==='c'?'Le GPS intégré te guide':'Le GPS s\'ouvre'} vers ${esc(b.label)}.</p><div class="btnrow">${nav}<button class="btn ghost" onclick="App.startDay()">${ic('clock')}Pointer sans GPS</button></div>`;
  const n=nextTodo(d,i),nb=n>=0?getB(d.items[n].b):null;
  return `<button class="btn white block tour" onclick="App.quickDone(${i})">${ic('check')}<span>J'ai terminé <b>${esc(b.label)}</b></span></button><p class="tourhint">${nb?`Ensuite, le GPS t'emmène à ${esc(nb.label)}.`:"C'est la dernière copro de la journée."}</p><div class="btnrow">${nav}${doing?`<button class="btn ghost" onclick="App.finishItem(${i})">${ic('tasks')}Détailler</button>`:`<button class="btn ghost" onclick="App.startItem(${i})">${ic('pin')}Je suis arrivé</button>`}</div>`}
 function teamDone(d,bid,t0,t1){(d.team||[]).filter(id=>id!==me().id).forEach(id=>{const k=dayKey(d.date,id),x=DB[k];if(!x)return;const y=JSON.parse(JSON.stringify(x)),it=y.items.find(z=>z.b===bid&&z.status!=='done'&&z.status!=='skip');if(!it)return;it.status='done';it.t0=it.t0||t0;it.t1=t1;it.checks=it.checks&&it.checks.length?it.checks:tasksOf(getB(bid));it.by=me().id;if(!y.dayStart){y.dayStart=t0;y.status='live'}y.updated=Date.now();put(k,y)})}
-function openGPS(b){if(!b)return;try{window.open(navUrl(b,myNav()),'_blank')}catch(e){}}
+
+/* ================= GPS intégré (Mapbox) ================= */
+/* Carte Mapbox GL + itinéraire Mapbox Directions (profil driving-traffic : trafic en direct).
+   Guidage vocal français, recalcul hors trajet, arrivée détectée, écran gardé allumé.
+   Sans clé Mapbox, sans réseau ou sans WebGL : repli propre (guidage sans carte, ou GPS externe). */
+const MBV='3.29.0';
+const mbToken=()=>{const t=(conf().mapbox||'').trim();return /^pk\.[\w-]+\.[\w-]+$/.test(t)?t:''};
+let mbP=null;
+function loadMapbox(){if(window.mapboxgl)return Promise.resolve();if(mbP)return mbP;const CDN=`https://api.mapbox.com/mapbox-gl-js/v${MBV}/`,els=[];
+ const add=(tag,at)=>new Promise((ok,ko)=>{const e=document.createElement(tag);Object.assign(e,at);e.onload=ok;e.onerror=()=>ko(new Error('réseau'));els.push(e);document.head.appendChild(e)});
+ mbP=Promise.race([Promise.all([add('link',{rel:'stylesheet',href:CDN+'mapbox-gl.css'}),add('script',{src:CDN+'mapbox-gl.js'})]).then(()=>{if(!window.mapboxgl)throw new Error('absent')}),new Promise((_,ko)=>setTimeout(()=>ko(new Error('délai')),20000))]).catch(e=>{mbP=null;els.forEach(x=>x.remove());throw e});return mbP}
+const G={
+ R:6371008.8,rad:x=>x*Math.PI/180,
+ dist(a,b){const la1=G.rad(a[1]),la2=G.rad(b[1]),dla=la2-la1,dlo=G.rad(b[0]-a[0]);const h=Math.sin(dla/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(dlo/2)**2;return 2*G.R*Math.asin(Math.min(1,Math.sqrt(h)))},
+ bearing(a,b){const la1=G.rad(a[1]),la2=G.rad(b[1]),dlo=G.rad(b[0]-a[0]);const y=Math.sin(dlo)*Math.cos(la2),x=Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(dlo);return (Math.atan2(y,x)*180/Math.PI+360)%360},
+ /* projection d'un point sur un segment, en mètres locaux */
+ proj(p,a,b){const k=Math.cos(G.rad(p[1]))*111320,kl=110540,ax=(a[0]-p[0])*k,ay=(a[1]-p[1])*kl,bx=(b[0]-p[0])*k,by=(b[1]-p[1])*kl,dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;let t=L?-(ax*dx+ay*dy)/L:0;t=Math.max(0,Math.min(1,t));const x=ax+t*dx,y=ay+t*dy;return {t,d:Math.sqrt(x*x+y*y),pt:[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}},
+ cum(c){const o=[0];for(let i=1;i<c.length;i++)o.push(o[i-1]+G.dist(c[i-1],c[i]));return o},
+ at(c,cum,d){if(d<=0)return c[0];for(let i=1;i<c.length;i++)if(cum[i]>=d){const f=(d-cum[i-1])/((cum[i]-cum[i-1])||1);return [c[i-1][0]+(c[i][0]-c[i-1][0])*f,c[i-1][1]+(c[i][1]-c[i-1][1])*f]}return c[c.length-1]}
+};
+const fmtDist=m=>m<950?(m<100?Math.max(10,Math.round(m/10)*10):Math.round(m/50)*50)+' m':(m<9950?(m/1000).toFixed(1).replace('.',','):Math.round(m/1000))+' km';
+const fmtMin=s=>{const m=Math.max(1,Math.round(s/60));return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+/* flèches de manœuvre */
+function manIcon(type,mod){type=type||'';mod=mod||'straight';
+ if(type==='arrive')return '<svg viewBox="0 0 48 48" class="mi"><path d="M24 44s14-13.4 14-24a14 14 0 0 0-28 0c0 10.6 14 24 14 24Z" fill="currentColor"/><circle cx="24" cy="20" r="5.5" fill="var(--nav-bg,#123)"/></svg>';
+ if(/roundabout|rotary/.test(type)){const a={left:-90,'slight left':-45,'sharp left':-135,right:90,'slight right':45,'sharp right':135,uturn:180}[mod]||0;return `<svg viewBox="0 0 48 48" class="mi"><circle cx="24" cy="28" r="9" fill="none" stroke="currentColor" stroke-width="4.5" opacity=".55"/><g transform="rotate(${a} 24 28)"><path d="M24 44V37M24 19V6" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M16 13 24 4l8 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`}
+ if(mod==='uturn')return '<svg viewBox="0 0 48 48" class="mi"><path d="M32 44V20a9 9 0 0 0-18 0v14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="m6 27 8 9 8-9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const a={straight:0,'slight right':40,right:90,'sharp right':130,'slight left':-40,left:-90,'sharp left':-130}[mod]||0;
+ return `<svg viewBox="0 0 48 48" class="mi"><path d="M24 44V26" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity="${a?'.55':'1'}"/><g transform="rotate(${a} 24 26)"><path d="M24 26V7" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M15 15 24 5l9 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`}
+const CONG={low:'#2F7BF6',unknown:'#2F7BF6',moderate:'#F2A93B',heavy:'#E5533D',severe:'#A51F2E'};
+const Nav={
+ st:null,
+ can(){return !!mbToken()},
+ /* point d'entrée : objet copro (lat/lng obligatoires) */
+ start(b,o={}){if(!b)return;if(b.lat==null||b.lng==null){toast("Cette copro n'a pas de position GPS : ouverture de "+NAVNAME[extNav()],3500,'nav');return window.open(navUrl(b,extNav()),'_blank')}
+  this.stop(true);Voice.unlock();
+  const s=this.st={b,dest:[+b.lng,+b.lat],o,route:null,follow:true,voice:ls.get('ccn_navvoice',1)!==0,spoken:{},off:0,lastRe:0,arrived:false,fixes:0,pos:null,speed:0,heading:null,t0:Date.now(),err:''};
+  document.body.insertAdjacentHTML('beforeend',`<div id="navv" class="navv" role="dialog" aria-label="Guidage vers ${esc(b.label)}"><div id="navmap" class="navmap"></div>
+   <div class="nbanner" id="nban"><div class="nmi" id="nmi">${manIcon('depart')}</div><div class="ntx"><b id="ndist">…</b><span id="nstr">Recherche de ta position…</span></div></div><div class="nthen" id="nthen" hidden></div>
+   <div class="nside"><button class="nbtn" id="nvoice" aria-label="Voix" onclick="Nav.toggleVoice()">${ic(s.voice?'vol':'mute')}</button><button class="nbtn" aria-label="Vue d'ensemble" onclick="Nav.overview()">${ic('route')}</button></div>
+   <button class="nrecenter" id="nrec" hidden onclick="Nav.recenter()">${ic('nav')}Recentrer</button>
+   <div class="nspeed" id="nspd" hidden><b>0</b><small>km/h</small></div>
+   <div class="nbottom" id="nbot"><div class="neta"><div><b id="neta">--:--</b><small>arrivée</small></div><div><b id="nmin">–</b><small>restant</small></div><div><b id="nkm">–</b><small>distance</small></div><button class="nquit" onclick="Nav.stop()" aria-label="Quitter le guidage">${ic('x')}</button></div>
+    <div class="ndest"><span class="ndn">${esc(b.label)}</span><span class="nalt"><a href="${navUrl(b,'w')}" target="_blank" rel="noopener">Waze</a><a href="${navUrl(b,'g')}" target="_blank" rel="noopener">Google Maps</a></span></div></div>
+   <div class="narr" id="narr" hidden></div></div>`);
+  document.documentElement.classList.add('navon');setThemeColor();
+  this.wake(true);document.addEventListener('visibilitychange',this._vis=()=>{if(document.visibilityState==='visible'&&this.st)this.wake(true)});
+  this.mapInit();
+  if(o.sim)this.simStart(o.from);else this.geo()},
+ /* ---------- position ---------- */
+ geo(){const s=this.st;if(!navigator.geolocation)return this.fail("Ce téléphone ne donne pas sa position.");
+  s.watch=navigator.geolocation.watchPosition(p=>this.onPos([p.coords.longitude,p.coords.latitude],p.coords.accuracy||20,p.coords.speed,p.coords.heading),e=>{if(!this.st)return;if(e.code===1)this.fail("La position est refusée. Autorise la localisation pour l'appli (Réglages, Confidentialité, Service de localisation, Safari) puis réessaie.");else if(!s.pos)this.fail('Position introuvable. Vérifie que la localisation est activée.')},{enableHighAccuracy:true,maximumAge:1000,timeout:20000})},
+ onPos(ll,acc,spd,hd){const s=this.st;if(!s)return;s.fixes++;
+  if(s.pos&&spd==null){const dt=(Date.now()-s.lastT)/1000;if(dt>0.3)spd=G.dist(s.pos,ll)/dt}
+  if(s.pos&&G.dist(s.pos,ll)>3)s.heading=hd!=null&&!isNaN(hd)&&spd>1.5?hd:G.bearing(s.pos,ll);
+  s.raw=ll;s.pos=ll;s.acc=acc;s.speed=spd||0;s.lastT=Date.now();
+  if(!s.route&&!s.fetching)return this.fetchRoute();
+  if(s.route)this.progress()},
+ /* ---------- itinéraire ---------- */
+ async fetchRoute(re){const s=this.st;if(!s||s.fetching)return;s.fetching=true;s.lastRe=Date.now();if(re)this.setBanner(null,'Recalcul de l\'itinéraire…');
+  const bear=s.heading!=null&&s.speed>2?`&bearings=${Math.round(s.heading)},45;`:'';
+  const url=`https://api.mapbox.com/directions/v5/mapbox/driving-traffic/${s.pos[0].toFixed(6)},${s.pos[1].toFixed(6)};${s.dest[0].toFixed(6)},${s.dest[1].toFixed(6)}?alternatives=false&geometries=geojson&overview=full&steps=true&banner_instructions=true&voice_instructions=true&voice_units=metric&language=fr&annotations=congestion&access_token=${encodeURIComponent(mbToken())}${bear}`;
+  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);const r=await fetch(url,{signal:ctl.signal});clearTimeout(tm);const j=await r.json().catch(()=>({}));
+   if(!this.st||this.st!==s)return;
+   if(r.status===401||r.status===403)return this.fail("La clé Mapbox est refusée. Le patron doit la vérifier dans Plus, Entreprise.");
+   if(!r.ok||!j.routes||!j.routes.length)throw new Error(j.message||('HTTP '+r.status));
+   this.useRoute(j.routes[0]);if(re){Voice.say('Nouvel itinéraire.',s);s.off=0}else Voice.say(`C'est parti pour ${s.b.label}. ${fmtMin(j.routes[0].duration)}.`,s,true)}
+  catch(e){if(!this.st||this.st!==s)return;if(re){this.setBanner(null,'Pas de réseau, nouvel essai…');s.lastRe=Date.now()-4000}else this.fail(navigator.onLine===false?"Pas de réseau : impossible de calculer l'itinéraire.":"L'itinéraire n'a pas pu être calculé ("+esc(String(e.message||e)).slice(0,60)+').')}
+  finally{s.fetching=false}},
+ useRoute(rt){const s=this.st,c=rt.geometry.coordinates,cum=G.cum(c),scale=rt.distance&&cum[cum.length-1]?cum[cum.length-1]/rt.distance:1;const steps=[];let d=0;
+  (rt.legs||[]).forEach(L=>(L.steps||[]).forEach(x=>{steps.push({...x,start:d*scale,len:(x.distance||0)*scale});d+=x.distance||0}));
+  const cong=((rt.legs||[])[0]||{}).annotation&&rt.legs[0].annotation.congestion||null;
+  s.route={rt,c,cum,total:cum[cum.length-1],steps,cong,dur:rt.duration||0,idx:0};s.spoken={};s.arrived=false;
+  this.drawRoute();this.progress(true);if(s.follow)this.camera(true)},
+ /* ---------- avancement ---------- */
+ progress(first){const s=this.st,R=s.route;if(!R||!s.pos)return;
+  let best={d:1e9,i:0,pt:R.c[0],t:0};const lo=Math.max(0,R.idx-3),hi=Math.min(R.c.length-1,R.idx+60);
+  const scan=(a,b)=>{for(let i=a;i<b;i++){const p=G.proj(s.pos,R.c[i],R.c[i+1]);if(p.d<best.d)best={d:p.d,i,pt:p.pt,t:p.t}}};scan(lo,hi);if(best.d>60)scan(0,R.c.length-1);
+  R.idx=best.i;const along=R.cum[best.i]+(R.cum[best.i+1]-R.cum[best.i])*best.t,remain=Math.max(0,R.total-along);s.along=along;
+  /* hors trajet ? */
+  const tol=Math.max(35,Math.min(80,(s.acc||20)*1.5));
+  if(best.d>tol&&!s.arrived){s.off++;if(s.off>=3&&Date.now()-s.lastRe>8000&&remain>60){Voice.say('Recalcul.',s);this.fetchRoute(true);return}}else s.off=0;
+  s.snap=best.d<=tol?best.pt:s.pos;
+  /* étape en cours */
+  let k=0;for(let i=0;i<R.steps.length;i++)if(R.steps[i].start<=along+3)k=i;const step=R.steps[k],inStep=Math.max(0,step.start+step.len-along),next=R.steps[k+1];
+  /* bandeau : instruction de la manœuvre suivante */
+  const bi=(step.bannerInstructions||[]).filter(x=>x.distanceAlongGeometry>=inStep-1).sort((a,b)=>a.distanceAlongGeometry-b.distanceAlongGeometry)[0]||(step.bannerInstructions||[])[0];
+  const prim=bi&&bi.primary||{text:next?next.maneuver.instruction:'Destination',type:next?next.maneuver.type:'arrive',modifier:next?next.maneuver.modifier:''};
+  this.setBanner(fmtDist(inStep),prim.text||(next&&next.name)||'',prim.type,prim.modifier);
+  const then=R.steps[k+2],th=$('#nthen');if(th){if(next&&then&&next.len<180&&then.maneuver){th.hidden=false;th.innerHTML=`<span>Puis</span>${manIcon(then.maneuver.type,then.maneuver.modifier)}`}else th.hidden=true}
+  /* voix */
+  (step.voiceInstructions||[]).forEach((v,j)=>{const key=k+':'+j;if(!s.spoken[key]&&inStep<=v.distanceAlongGeometry+(s.speed||0)*1.2&&!(first&&j===0&&k===0&&inStep<v.distanceAlongGeometry-150)){s.spoken[key]=1;if(!(k===0&&j===0&&Date.now()-s.t0<4000))Voice.say(v.announcement,s)}});
+  /* temps restant (au prorata du trajet, trafic compris) */
+  const left=R.total?R.dur*remain/R.total:0;$('#neta').textContent=hhmm(Date.now()+left*1000);$('#nmin').textContent=fmtMin(left);$('#nkm').textContent=fmtDist(remain);
+  const sp=$('#nspd');if(sp){sp.hidden=!(s.speed>0.8)||s.arrived;sp.querySelector('b').textContent=Math.round((s.speed||0)*3.6)}
+  /* arrivée */
+  const toDest=G.dist(s.pos,s.dest);if(!s.arrived&&(toDest<45||(remain<35&&s.fixes>2)))this.arrive();
+  if(R.layerOk&&(first||s.fixes%2===0))this.trimRoute(along);
+  this.puck();if(s.follow)this.camera()},
+ setBanner(dist,txt,type,mod){const a=$('#ndist'),b=$('#nstr'),m=$('#nmi');if(a)a.textContent=dist||'';if(b)b.textContent=txt||'';if(m&&type!==undefined){const k=type+'|'+mod;if(m.dataset.k!==k){m.dataset.k=k;m.innerHTML=manIcon(type,mod)}}},
+ arrive(){const s=this.st;s.arrived=true;Voice.say(`Vous êtes arrivé à ${s.b.label}.`,s,true);
+  const d=myDay(),i=d?d.items.findIndex(x=>x.b===s.b.id&&x.status!=='done'&&x.status!=='skip'):-1;
+  if(i>=0&&d.dayStart&&d.items[i].status==='todo')App.dayMut(x=>{const it=x.items[i];it.status='doing';it.t0=Date.now();x.items.forEach(y=>{if(y!==it&&y.status==='doing'){y.status='todo';delete y.t0}})});
+  const el=$('#narr');if(el){el.hidden=false;el.innerHTML=`<div class="narr-in">${manIcon('arrive')}<div><b>Vous êtes arrivé</b><span>${esc(s.b.label)}${s.b.code?' · code '+esc(s.b.code):''}</span></div></div>${i>=0?`<button class="btn white block" onclick="Nav.stop();App.quickDone(${i})">${ic('check')}J'ai terminé ${esc(s.b.label)}</button>`:''}<button class="btn ghost block" onclick="Nav.stop()">Fermer le GPS</button>`}
+  if(navigator.vibrate)try{navigator.vibrate([60,60,60])}catch(e){}},
+ fail(msg){const s=this.st;if(!s)return;s.err=msg;const el=$('#narr');this.setBanner('',msg?'Guidage indisponible':'');if(el){el.hidden=false;el.innerHTML=`<div class="narr-in warn">${ic('info')}<div><b>Guidage indisponible</b><span>${msg}</span></div></div><a class="btn white block" href="${navUrl(s.b,extNav())}" target="_blank" rel="noopener" onclick="Nav.stop()">${ic('nav')}Ouvrir ${NAVNAME[extNav()]}</a><button class="btn ghost block" onclick="Nav.start(Nav.st.b,Nav.st.o)">Réessayer</button><button class="btn ghost block" onclick="Nav.stop()">Fermer</button>`}},
+ /* ---------- carte ---------- */
+ async mapInit(){const s=this.st;try{await loadMapbox();if(!this.st||this.st!==s)return;if(window.mapboxgl.supported&&!window.mapboxgl.supported()){throw new Error('webgl')}
+   mapboxgl.accessToken=mbToken();const dark=document.documentElement.getAttribute('data-theme')==='dark';
+   const m=s.map=new mapboxgl.Map({container:'navmap',style:`mapbox://styles/mapbox/navigation-${dark?'night':'day'}-v1`,center:s.pos||s.dest,zoom:s.pos?15:12,pitch:0,attributionControl:true,language:'fr',locale:{}});
+   m.on('dragstart',()=>{if(this.st){this.st.follow=false;const r=$('#nrec');if(r)r.hidden=false}});
+   m.on('load',()=>{if(!this.st||this.st!==s)return;s.mapOk=true;
+    const pin=document.createElement('div');pin.className='ndpin';pin.innerHTML=`<span>${esc(s.b.label)}</span>${manIcon('arrive')}`;s.dm=new mapboxgl.Marker({element:pin,anchor:'bottom'}).setLngLat(s.dest).addTo(m);
+    if(s.route)this.drawRoute();this.puck();if(s.follow)this.camera(true)});
+   m.on('error',e=>{if(e&&e.error&&/401|403|token/i.test(String(e.error.message||e.error.status||'')))this.mapGone('Carte refusée (clé Mapbox)')})}
+  catch(e){this.mapGone(e.message==='webgl'?'Carte 3D non prise en charge par ce téléphone':'Carte indisponible (réseau)')}},
+ mapGone(why){const s=this.st;if(!s)return;s.mapOk=false;const el=$('#navmap');if(el)el.innerHTML=`<div class="nomap">${ic('route')}<span>${esc(why)}</span><small>Le guidage vocal et les flèches continuent.</small></div>`},
+ drawRoute(){const s=this.st,m=s&&s.map,R=s&&s.route;if(!m||!s.mapOk||!R)return;
+  const fc={type:'FeatureCollection',features:[]};const seg=(a,b,c)=>fc.features.push({type:'Feature',properties:{c},geometry:{type:'LineString',coordinates:R.c.slice(a,b+1)}});
+  if(R.cong&&R.cong.length===R.c.length-1){let a=0;for(let i=1;i<=R.cong.length;i++)if(i===R.cong.length||R.cong[i]!==R.cong[a]){seg(a,i,CONG[R.cong[a]]||CONG.low);a=i}}else seg(0,R.c.length-1,CONG.low);
+  R.fc=fc;
+  if(m.getSource('rt')){m.getSource('rt').setData(fc)}else{m.addSource('rt',{type:'geojson',data:fc});
+   m.addLayer({id:'rt-case',type:'line',source:'rt',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#0B3D91','line-width':['interpolate',['linear'],['zoom'],10,6,16,14,19,26],'line-opacity':.9}});
+   m.addLayer({id:'rt-line',type:'line',source:'rt',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['get','c'],'line-width':['interpolate',['linear'],['zoom'],10,4,16,10,19,20]}})}
+  R.layerOk=true},
+ trimRoute(along){const s=this.st,R=s.route,m=s.map;if(!m||!m.getSource||!m.getSource('rt')||!R.fc)return;let acc=0;const out={type:'FeatureCollection',features:[]};
+  for(const f of R.fc.features){const c=f.geometry.coordinates,cm=G.cum(c),len=cm[cm.length-1];if(acc+len<=along){acc+=len;continue}if(acc>=along){out.features.push(f)}else{const cut=along-acc;let j=1;while(j<c.length&&cm[j]<cut)j++;const p=G.at(c,cm,cut);out.features.push({...f,geometry:{type:'LineString',coordinates:[p,...c.slice(j)]}})}acc+=len}
+  m.getSource('rt').setData(out)},
+ puck(){const s=this.st,m=s&&s.map;if(!m||!s.mapOk||!s.pos)return;if(!s.pk){const e=document.createElement('div');e.className='npuck';e.innerHTML='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#fff"/><path d="M20 7 30 31 20 25 10 31Z" fill="#2F7BF6"/></svg>';s.pk=new mapboxgl.Marker({element:e,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat(s.snap||s.pos).addTo(m)}
+  s.pk.setLngLat(s.snap||s.pos);s.pk.setRotation(this.hd())},
+ hd(){const s=this.st,R=s.route;if(R&&s.along!=null&&!s.off){const a=G.at(R.c,R.cum,s.along),b=G.at(R.c,R.cum,Math.min(R.total,s.along+25));if(G.dist(a,b)>2)return G.bearing(a,b)}return s.heading||0},
+ camera(jump){const s=this.st,m=s&&s.map;if(!m||!s.mapOk||!s.pos)return;const v=(s.speed||0)*3.6,z=v>85?15.3:v>50?16:16.8;
+  const h=$('#nbot'),pad={top:Math.round(innerHeight*.38),bottom:(h?h.offsetHeight:120)+20,left:20,right:20};
+  m.easeTo({center:s.snap||s.pos,bearing:this.hd(),pitch:58,zoom:z,padding:pad,duration:jump?0:950,easing:t=>t})},
+ recenter(){const s=this.st;if(!s)return;s.follow=true;$('#nrec').hidden=true;this.camera()},
+ overview(){const s=this.st,m=s&&s.map,R=s&&s.route;if(!m||!s.mapOk||!R)return;s.follow=false;$('#nrec').hidden=false;const bb=new mapboxgl.LngLatBounds();R.c.slice(R.idx).forEach(c=>bb.extend(c));if(s.pos)bb.extend(s.pos);m.fitBounds(bb,{padding:{top:140,bottom:200,left:40,right:40},pitch:0,bearing:0,duration:900})},
+ toggleVoice(){const s=this.st;if(!s)return;s.voice=!s.voice;ls.set('ccn_navvoice',s.voice?1:0);$('#nvoice').innerHTML=ic(s.voice?'vol':'mute');if(!s.voice)Voice.cancel();else Voice.say('Voix activée.',s,true)},
+ /* ---------- écran allumé ---------- */
+ async wake(on){try{if(on){if(navigator.wakeLock&&(!this._wl||this._wl.released))this._wl=await navigator.wakeLock.request('screen')}else if(this._wl){await this._wl.release();this._wl=null}}catch(e){}},
+ /* ---------- démo : trajet simulé ---------- */
+ simStart(from){const s=this.st;s.sim=true;const st=from||[s.dest[0]-0.02,s.dest[1]-0.012];this.onPos(st,5,0,null);
+  s.simT=setInterval(()=>{const S2=this.st;if(!S2||!S2.route)return;const R=S2.route,step=(S2.o.simSpeed||14)*(S2.o.simDt||1);const d=Math.min(R.total,(S2.simD||0)+step);S2.simD=d;this.onPos(G.at(R.c,R.cum,d),5,S2.o.simSpeed||14,null);if(d>=R.total)clearInterval(S2.simT)},s.o.simMs||1000)},
+ stop(silent){const s=this.st;if(!s)return;this.st=null;if(s.watch!=null)try{navigator.geolocation.clearWatch(s.watch)}catch(e){}clearInterval(s.simT);Voice.cancel();try{s.map&&s.map.remove()}catch(e){}
+  const v=$('#navv');if(v)v.remove();document.documentElement.classList.remove('navon');this.wake(false);document.removeEventListener('visibilitychange',this._vis);setThemeColor();if(!silent)render()}
+};
+const Voice={
+ v:null,
+ pick(){try{const L=speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang));this.v=L.find(x=>/fr-FR/i.test(x.lang)&&/Amélie|Thomas|Audrey|Google|Premium|Enhanced/i.test(x.name))||L.find(x=>/fr-FR/i.test(x.lang))||L[0]||null}catch(e){}},
+ unlock(){try{if(!window.speechSynthesis)return;this.pick();speechSynthesis.onvoiceschanged=()=>this.pick();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}},
+ say(t,s,force){if(!t||!s||!s.voice||!window.speechSynthesis)return;try{if(force)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(this.v)u.voice=this.v;u.rate=1.02;speechSynthesis.speak(u);s.lastSaid=t}catch(e){}},
+ cancel(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+};
+const extNav=()=>{const k=ls.get('ccn_nav','g');return k==='c'||!NAVNAME[k]?'g':k};
+function navAttrs(b){return myNav()==='c'&&b.lat!=null?`href="#" onclick="event.preventDefault();App.close();Nav.start(getB('${b.id}'))"`:`href="${navUrl(b,extNav())}" target="_blank" rel="noopener"`}
+
+function openGPS(b){if(!b)return;if(myNav()==='c'&&b.lat!=null)return Nav.start(b);try{window.open(navUrl(b,extNav()),'_blank')}catch(e){}}
 /* ---- Sélection ---- */
 function viewSelect(){S._secs=sectorsList();const F=S.selFor;return `<div class="narrow"><div class="backbar"><button class="link" onclick="App.cancelSel()">${ic('left')}Retour</button></div><div class="title"><h1>${F?'Planning de '+esc(staffName(F.staff)):'Copros du jour'}</h1><p>${F?`${longDate(F.date)}. Coche ses copros, puis appuie sur Terminé.`:"Coche ce que tu fais aujourd'hui, puis appuie sur Terminé."}</p></div>
  ${F?`<div class="field" style="margin:0 0 12px"><span>Faire en équipe avec (facultatif)</span><div class="chips" id="selAlso">${alsoChips()}</div></div><label class="field" style="margin:0 0 14px"><span>Note pour ${esc(staffName(F.staff))} (facultatif)</span><textarea class="inp" id="selNote" rows="2" placeholder="Ex. Commence par Formiguères, vitres du hall en priorité" oninput="S.selNote=this.value">${esc(S.selNote||'')}</textarea></label>`:''}
@@ -976,7 +1155,7 @@ function initMap(){const el=$('#map');if(!el)return;if(!window.L){el.innerHTML='
 function ficheBody(id){const b=getB(id),c=conf(),hist=historyOf(id).slice(0,10),reps=all('r:').filter(r=>r.b===id&&!r.done),ld=lastDoneMap(),st=freshState(b,ld);const tel=(b.contact||'').match(/\+?\d[\d .]{8,}\d/);
  return `<div class="photo">${b.photo?`<img data-ph="ph:${id}" alt="Photo de ${esc(b.label)}" hidden>`:''}${b.photo?'':`<div class="ph">${RIDGE}</div>`}<button class="btn sm phbtn" onclick="App.setPhoto('${id}')">${ic('camera')}${b.photo?'Changer la photo':'Ajouter une photo'}</button></div>
  <div class="shead"><div class="txt"><h2>${esc(b.label)}</h2><p>${esc(addrLine(b))}, ${esc(b.sector)}</p><div class="badges"><span class="badge ${FRESH_CLS[st]}">${FRESH[st][1]}</span>${b.verify?'<span class="badge amber plain">Secteur à vérifier</span>':''}</div></div><button class="close" onclick="App.close()" aria-label="Fermer">${ic('x')}</button></div>
- <div class="acts"><a class="act primary" href="${navUrl(b,myNav())}" target="_blank" rel="noopener">${ic('nav')}Itinéraire</a>${tel?`<a class="act" href="tel:${tel[0].replace(/[ .]/g,'')}">${ic('phone')}Appeler</a>`:`<button class="act" onclick="App.copyAddr('${id}')">${ic('copy')}Adresse</button>`}<button class="act" onclick="App.report('${id}')">${ic('alert')}Signaler</button><button class="act" onclick="App.editB('${id}')">${ic('edit')}Modifier</button></div>
+ <div class="acts"><a class="act primary" ${navAttrs(b)}>${ic('nav')}Itinéraire</a>${tel?`<a class="act" href="tel:${tel[0].replace(/[ .]/g,'')}">${ic('phone')}Appeler</a>`:`<button class="act" onclick="App.copyAddr('${id}')">${ic('copy')}Adresse</button>`}<button class="act" onclick="App.report('${id}')">${ic('alert')}Signaler</button><button class="act" onclick="App.editB('${id}')">${ic('edit')}Modifier</button></div>
  <div class="gt">Accès</div><div class="group">
   ${cell({ico:'key',tone:'amber',t:'Code porte',s:b.code?`<span class="codebig tnum">${esc(b.code)}</span>`:'Pas encore renseigné'})}
   ${cell({ico:'lock',t:'Clés et accès',s:b.access?`<span class="pre">${esc(b.access)}</span>`:'Aucune consigne'})}
@@ -1274,7 +1453,7 @@ const App={
  login(id){this.setMe(id)},
  setMe(id){Chat.reset();ls.set('ccn_me',id);S.tab='today';render();watchChat();Chat.beat();Push.sync(true);runGo()},
  logout(){try{this.close()}catch(e){}Push.unlink();Chat.reset();ls.set('ccn_me',null);render();setTimeout(()=>{const p=$('#l_p');if(p&&$('#l_u').value)p.focus()},100)},
- pickNav(){sheet('<h2>Application GPS</h2><p>Utilisée par le bouton Itinéraire</p>',`<div class="group">${Object.entries(NAVNAME).map(([k,l])=>cell({ico:k===myNav()?'checkc':'nav',tone:k===myNav()?'green':'grey',t:l,on:`App.setNav('${k}')`})).join('')}</div>`)},
+ pickNav(){const ok=Nav.can();sheet('<h2>Application GPS</h2><p>Utilisée par les boutons GPS et la tournée guidée</p>',`<div class="group">${Object.entries(NAVNAME).map(([k,l])=>k==='c'?cell({ico:k===myNav()?'checkc':'route',tone:k===myNav()?'green':ok?'':'grey',t:'GPS intégré (dans l\'appli)',s:ok?'Carte, trafic en direct, guidage vocal, sans quitter l\'appli':'Pas encore activé : '+esc(bossName())+' doit ajouter la clé Mapbox (Plus, Entreprise)',on:ok?`App.setNav('c')`:''}):cell({ico:k===myNav()?'checkc':'nav',tone:k===myNav()?'green':'grey',t:l,on:`App.setNav('${k}')`})).join('')}</div>${ok?'<p class="mut xs" style="margin-top:10px">Avec le GPS intégré, garde l\'écran allumé pendant le trajet : l\'appli l\'empêche de se mettre en veille.</p>':''}`)},
  setNav(k){ls.set('ccn_nav',k);this.close();render();toast('Application GPS : '+NAVNAME[k])},
  pickTheme(){const cur=themePref(),I={auto:'phone',light:'sun',dark:'moon'},T={auto:'Suit le réglage de ton téléphone',light:'Fond clair',dark:'Fond sombre, plus reposant le soir'};sheet('<h2>Apparence</h2><p>Ce choix est gardé sur ce téléphone</p>',`<div class="group">${Object.entries(THEMES).map(([k,l])=>cell({ico:k===cur?'checkc':I[k],tone:k===cur?'green':'grey',t:l,s:T[k],on:`App.setTheme('${k}')`})).join('')}</div>`)},
  setTheme(k){if(!THEMES[k])return;ls.set('ccn_theme',k);applyTheme();this.close();render();toast('Apparence : '+THEMES[k])},
@@ -1328,7 +1507,7 @@ const App={
   if(it.status==='todo')rows.push(cell({ico:'play',t:'Commencer',on:`App.startItem(${i})`}));
   if(it.status==='doing')rows.push(cell({ico:'check',tone:'green',t:'Marquer comme terminée',on:`App.finishItem(${i})`}));
   if(it.status==='done')rows.push(cell({ico:'tasks',tone:'green',t:'Voir les tâches cochées',on:`App.finishItem(${i})`}));
-  rows.push(cell({ico:'nav',t:'Itinéraire',v:NAVNAME[myNav()],href:navUrl(b,myNav())}),cell({ico:'bldg',t:'Fiche de la copro',s:'Code, clés, notes, historique',on:`App.openB('${b.id}')`,chev:1}));
+  rows.push(myNav()==='c'&&b.lat!=null?cell({ico:'nav',t:'Itinéraire',v:NAVNAME.c,on:`App.close();Nav.start(getB('${b.id}'))`}):cell({ico:'nav',t:'Itinéraire',v:NAVNAME[extNav()],href:navUrl(b,extNav())}),cell({ico:'bldg',t:'Fiche de la copro',s:'Code, clés, notes, historique',on:`App.openB('${b.id}')`,chev:1}));
   const rows2=[];if(i>0)rows2.push(cell({ico:'up',tone:'grey',t:'Monter dans la liste',on:`App.move(${i},-1)`}));if(i<d.items.length-1)rows2.push(cell({ico:'down',tone:'grey',t:'Descendre dans la liste',on:`App.move(${i},1)`}));
   if(it.status==='skip')rows2.push(cell({ico:'undo',tone:'grey',t:'Remettre au programme',on:`App.unskip(${i})`}));else if(it.status!=='done')rows2.push(cell({ico:'skip',tone:'amber',t:'Reporter à un autre jour',on:`App.skip(${i})`}));
   if(it.status==='done'||it.status==='doing')rows2.push(cell({ico:'undo',tone:'grey',t:'Remettre « à faire »',on:`App.resetItem(${i})`}));
@@ -1472,14 +1651,17 @@ const App={
    <label class="field"><span>Téléphone</span><input id="co_p" class="inp" type="tel" inputmode="tel" autocomplete="tel" value="${esc(c.coTel||'')}" placeholder="04 68 00 00 00"></label>
    <label class="field"><span>E-mail</span><input id="co_m" class="inp" type="email" inputmode="email" autocomplete="email" value="${esc(c.coMail||'')}" placeholder="contact@mon-entreprise.fr"></label>
    <label class="field"><span>SIRET</span><input id="co_s" class="inp tnum" inputmode="numeric" maxlength="20" value="${esc(c.coSiret||'')}" placeholder="14 chiffres"></label>
+   <label class="field"><span>Clé Mapbox du GPS intégré (facultatif)</span><input id="co_mb" class="inp tnum" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(c.mapbox||'')}" placeholder="pk.…"></label><p class="mut xs" style="margin:6px 2px 0">Clé publique « Default public token » de ton compte sur account.mapbox.com. Elle active le GPS intégré pour toute l'équipe. <button type="button" class="link" style="padding:4px 0" onclick="App.testMapbox()">Tester la clé</button></p>
    <div class="field"><span>Couleur de l'appli</span><div class="accents">${Object.entries(ACCENTS).map(([k,a])=>`<button type="button" class="acc${k===S.coAccent?' on':''}" data-k="${k}" style="background:${a.l[3]}" aria-label="${a.n}" aria-pressed="${k===S.coAccent}" onclick="App.coAccent('${k}')">${ic('check')}</button>`).join('')}</div></div>
    <button class="btn primary block" style="margin-top:18px" onclick="App.saveCompany()">Enregistrer</button>`,true)},
   async coPick(){const d=await pickImage(256,{png:true});if(!d)return;S.coLogo=d;this.coPrev()},
   coRemove(){S.coLogo='';this.coPrev()},
+  async testMapbox(){const t=($('#co_mb').value||'').trim();if(!/^pk\./.test(t))return toast('Colle d\'abord la clé publique (pk.…)');toast('Test de la clé…',6000,'route');
+   try{const r=await fetch(`https://api.mapbox.com/directions/v5/mapbox/driving-traffic/2.0166,42.5636;2.0336,42.5545?overview=false&access_token=${encodeURIComponent(t)}`);toast(r.ok?'Clé valide : le GPS intégré fonctionnera':r.status===401||r.status===403?'Clé refusée par Mapbox':'Mapbox répond une erreur '+r.status,4000,r.ok?'checkc':'alert')}catch(e){toast('Pas de réseau : test impossible',3500,'alert')}},
   coPrev(){const l=S.coLogo===undefined?conf().coLogo:S.coLogo,p=$('#co_prev'),r=$('#co_rm');if(p)p.innerHTML=l?`<img src="${esc(l)}" alt="Logo">`:MARK;if(r)r.hidden=!l},
   coAccent(k){S.coAccent=k;document.querySelectorAll('.accents .acc').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})},
-  saveCompany(){const g=i=>($('#'+i).value||'').trim(),mail=g('co_m'),si=g('co_s').replace(/[\s.]/g,'');if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return toast("L'adresse e-mail n'est pas valide");if(si&&!/^\d{14}$/.test(si))return toast('Le SIRET doit faire 14 chiffres');
-   const siret=si?si.replace(/^(\d{3})(\d{3})(\d{3})(\d{5})$/,'$1 $2 $3 $4'):'',logo=S.coLogo===undefined?conf().coLogo:S.coLogo,n={...conf(),coName:g('co_n'),coTag:g('co_t'),coAddr:g('co_a'),coTel:g('co_p'),coMail:mail,coSiret:siret,accent:S.coAccent||'lac'};if(logo)n.coLogo=logo;else delete n.coLogo;put('cfg',n);this.close();toast('Entreprise enregistrée')},
+  saveCompany(){const g=i=>($('#'+i).value||'').trim(),mail=g('co_m'),si=g('co_s').replace(/[\s.]/g,'');if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return toast("L'adresse e-mail n'est pas valide");if(si&&!/^\d{14}$/.test(si))return toast('Le SIRET doit faire 14 chiffres');const mb=g('co_mb');if(mb&&!/^pk\.[\w-]+\.[\w-]+$/.test(mb))return toast(mb.startsWith('sk.')?'C\'est une clé secrète (sk.) : utilise la clé publique pk.':'La clé Mapbox doit commencer par pk.');
+   const siret=si?si.replace(/^(\d{3})(\d{3})(\d{3})(\d{5})$/,'$1 $2 $3 $4'):'',logo=S.coLogo===undefined?conf().coLogo:S.coLogo,n={...conf(),coName:g('co_n'),coTag:g('co_t'),coAddr:g('co_a'),coTel:g('co_p'),coMail:mail,coSiret:siret,accent:S.coAccent||'lac'};if(mb)n.mapbox=mb;else delete n.mapbox;if(logo)n.coLogo=logo;else delete n.coLogo;put('cfg',n);this.close();toast('Entreprise enregistrée')},
   staffList(){const L=all('s:').filter(x=>!x._del).sort((a,b)=>(a.role==='patron'?-1:0)-(b.role==='patron'?-1:0)||a.name.localeCompare(b.name,'fr'));
   sheet('<h2>Comptes de l\'équipe</h2><p>Touche une personne pour lui donner un nouveau mot de passe provisoire, changer son rôle ou désactiver son compte</p>',`<div class="group">${L.map(x=>`<button class="cell" onclick="App.editStaff('${x.id}')">${avatar(x,'s')}<span class="txt"><b>${esc(fullName(x))}</b><small>${x.role==='patron'?'Patron':'Employé'} · <span class="tnum">${esc(loginOf(x))}</span>${x.active===false?' · désactivé':''}</small></span>${hasPw(x)?(x.mustChange?'<span class="badge">Provisoire</span>':''):'<span class="badge amber">Codes à créer</span>'}<span class="chev">${ic('right')}</span></button>`).join('')}</div><button class="btn primary block" style="margin-top:12px" onclick="App.newEmp()">${ic('plus')}Créer un employé</button>`)},
  editStaff(id){const x=id?DB['s:'+id]:{name:'',last:'',role:'employe',color:COLORS[all('s:').length%COLORS.length],active:true};S.pickColor=x.color;S.newPw=id?'':genPw();
@@ -1616,6 +1798,19 @@ function guideData(){const B=esc(bossName());return [
  ['tip',`Tu peux changer d'avis à tout moment avec <b>Modifier</b> : les copros déjà faites ou en cours ne bougent pas.`]
 ],go:['prep']},
 
+{id:'gpsin',ico:'route',tone:'',who:'all',t:'Le GPS intégré',s:'Se faire guider sans quitter l\'appli',b:[
+ ['p',`Quand ${B} l'a activé, le GPS s'ouvre directement dans l'appli : plus besoin de Google Maps ou Waze. Il se lance avec <b>Démarrer le service</b>, <b>J'ai terminé</b>, ou le bouton <b>GPS</b> d'une copro.`],
+ ['ul',[
+  `<b>En haut</b> : la prochaine manœuvre en grand (flèche, distance, nom de la rue), et « Puis » quand deux virages se suivent.`,
+  `<b>En bas</b> : l'heure d'arrivée, le temps et les kilomètres restants, le nom de la copro. Le temps tient compte du <b>trafic en direct</b> ; sur la carte, la route passe en orange ou en rouge là où ça bouchonne.`,
+  `<b>La voix</b> annonce les virages en français (« Dans 200 mètres, tournez à droite »). Le bouton haut-parleur à droite la coupe ou la remet.`,
+  `<b>Tu rates une rue ?</b> L'itinéraire se recalcule tout seul.`,
+  `<b>Tu bouges la carte</b> avec le doigt : touche <b>Recentrer</b> pour revenir sur ta position. Le bouton itinéraire montre le trajet en entier.`,
+  `<b>À l'arrivée</b>, l'appli te prévient, note ton heure d'arrivée et affiche le code de la copro. <b>J'ai terminé</b> valide la copro et lance le guidage vers la suivante.`,
+  `La croix rouge ferme le GPS. En secours, les liens <b>Waze</b> et <b>Google Maps</b> restent en bas de l'écran.`]],
+ ['tip',`Garde l'écran allumé et l'appli ouverte pendant le trajet : sur iPhone, une appli web ne peut pas guider écran verrouillé. L'appli empêche le téléphone de se mettre en veille. Il faut aussi du réseau pour calculer l'itinéraire.`],
+ ['p',`<b>Pour l'activer</b> (${B}) : crée un compte gratuit sur mapbox.com, copie la clé publique « Default public token » (elle commence par pk.), puis colle-la dans <b>Plus</b>, <b>Entreprise</b>, <b>Clé Mapbox du GPS intégré</b>. <b>Tester la clé</b> vérifie qu'elle marche. Ensuite, le GPS intégré devient le choix par défaut de toute l'équipe.`]],go:['gps']},
+
 {id:'work',ico:'checkc',tone:'green',who:'all',t:'La tournée guidée par GPS',s:'Démarrer le service, puis un bouton par copro',b:[
  ['ol',[
   `Le matin, touche <b>Démarrer le service</b> sur la carte bleue. Ta journée est pointée et ton GPS s'ouvre vers la première copro.`,
@@ -1623,7 +1818,7 @@ function guideData(){const B=esc(bossName());return [
   `En arrivant, tu peux toucher <b>Je suis arrivé</b> pour noter l'heure exacte (facultatif).`,
   `Quand tu as fini, touche <b>J'ai terminé</b> suivi du nom de la copro. Elle passe en vert avec toutes ses tâches cochées, ${B} est prévenu, et le GPS s'ouvre aussitôt vers la copro suivante.`,
   `À la dernière, l'appli te propose de terminer ta journée.`]],
- ['p',`Le GPS utilisé est celui choisi dans <b>Plus</b>, <b>Application GPS</b> (Google Maps, Waze ou Plans). Le bouton <b>GPS</b> de la carte le rouvre si tu l'as fermé. <b>Pointer sans GPS</b> démarre la journée sans ouvrir de carte.`],
+ ['p',`Le GPS utilisé est celui choisi dans <b>Plus</b>, <b>Application GPS</b> : le GPS intégré (voir « Le GPS intégré »), Google Maps, Waze ou Plans. Le bouton <b>GPS</b> de la carte le rouvre si tu l'as fermé. <b>Pointer sans GPS</b> démarre la journée sans ouvrir de carte.`],
  ['p',`Pour préciser ce qui a été fait (une tâche non faite, un commentaire), touche <b>Détailler</b> une fois sur place (coche les tâches, <b>Tout cocher</b> pour aller vite, ajoute un commentaire puis <b>Valider</b>), ou plus tard la copro dans le programme, puis <b>Voir les tâches cochées</b>.`],
  ['p',`<b>En équipe</b> : si ${B} t'a mis avec un collègue, la carte affiche « Avec » et son prénom. Quand l'un de vous touche <b>J'ai terminé</b>, la copro est terminée pour vous deux.`],
  ['p',`<b>Le menu d'une ligne</b> (touche une ligne du programme) permet de : commencer ou terminer, voir les tâches cochées, ouvrir l'itinéraire ou la fiche, monter ou descendre la copro dans la liste, la <b>reporter à un autre jour</b>, signaler un problème, la retirer du programme, ou la remettre « à faire » si tu t'es trompé.`],
@@ -1788,7 +1983,7 @@ function guideData(){const B=esc(bossName());return [
  ['ul',[
   `<b>Message à l'équipe</b> : un texte affiché en haut de l'écran de chaque employé (« Demain on commence par Formiguères »). <b>Publier</b> ou <b>Retirer</b>.`,
   `<b>Créer un employé</b> : son prénom, son nom et un <b>mot de passe provisoire</b> (un est déjà proposé ; tape le tien ou touche <b>Aléatoire</b>). L'identifiant est créé tout seul à partir du prénom. Après <b>Créer l'employé</b>, les codes s'affichent une seule fois : <b>Envoyer</b> (SMS, WhatsApp…) ou <b>Copier</b>. À sa première connexion, l'employé choisit son propre mot de passe. En bas de la fiche, <b>Voir les comptes existants</b> permet de donner un nouveau mot de passe provisoire (oubli), de changer le rôle ou la couleur, de désactiver un compte ou de le <b>Supprimer</b> (son planning à venir est retiré, son historique est gardé). Juste après une création, <b>Erreur ? Supprimer ce profil</b> annule une faute de saisie. Il faut garder au moins un patron.`,
-  `<b>Entreprise</b> : logo, nom, slogan, adresse, téléphone, e-mail, SIRET et <b>couleur de l'appli</b> (six choix). Le nom et la couleur s'appliquent chez toute l'équipe, et ces informations forment l'en-tête des rapports PDF. Le logo ne change pas l'icône d'une appli déjà installée sur l'écran d'accueil.`,
+  `<b>Entreprise</b> : logo, nom, slogan, adresse, téléphone, e-mail, SIRET, <b>clé Mapbox</b> du GPS intégré et <b>couleur de l'appli</b> (six choix). Le nom et la couleur s'appliquent chez toute l'équipe, et ces informations forment l'en-tête des rapports PDF. Le logo ne change pas l'icône d'une appli déjà installée sur l'écran d'accueil.`,
   `<b>Horaires et pause</b> : début et fin de journée, pause normale et pause des jours fériés, durée par copro, trajet entre deux copros, et la liste des <b>tâches par défaut</b> (une par ligne).`,
   `Les valeurs propres à une copro (durée, fréquence, tâches) passent avant ces réglages généraux.`]]
 ],go:['msg','staff','company','hours']},
@@ -1797,7 +1992,7 @@ function guideData(){const B=esc(bossName());return [
  ['ul',[
   `<b>Ma photo</b> : touche ta ligne sous « Mon profil » pour ajouter ou changer ta photo (un portrait carré fonctionne le mieux). Elle remplace tes initiales et toute l'équipe la voit.`,
   `<b>Changer mon mot de passe</b> et <b>Se déconnecter</b> : voir « Se connecter à son compte ».`,
-  `<b>Application GPS</b> : Google Maps, Waze ou Plans. Tous les boutons <b>Itinéraire</b> l'utilisent.`,
+  `<b>Application GPS</b> : <b>GPS intégré</b> (dans l'appli, s'il est activé), Google Maps, Waze ou Plans. Tous les boutons <b>GPS</b> et <b>Itinéraire</b> l'utilisent.`,
   `<b>Apparence</b> : Automatique (suit ton téléphone), Clair ou Sombre. Le choix est gardé sur ce téléphone. Le mode sombre repose les yeux le soir ; la carte s'assombrit aussi.`,
    `<b>Notifications</b> : active les alertes sur l'écran de ton téléphone (voir « Notifications sur le téléphone »).`]]
 ],go:['photo','gps','theme']},
@@ -1973,7 +2168,7 @@ function swMessages(){try{if(!('serviceWorker' in navigator))return;navigator.se
 /* ================= Démarrage ================= */
 function parseSetupHash(){const m=location.hash.match(/setup=([^&]+)/);if(!m)return;try{const c=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));if(c.url&&c.key&&c.team){const same=Sync.on()&&cfg.url===c.url&&cfg.key===c.key&&cfg.team===c.team;if(!same){cfg=c;ls.set('ccn_cfg',cfg);ls.set('ccn_off',0);DB={};pending={};lastSync=null;ls.set('ccn_last',null);ls.set('ccn_pending',{});saveCache()}ls.set('ccn_me',null);S.bootMsg="Appli connectée, choisis ton profil"}}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
 function touchIcon(){try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');if(!x)return;const lg=conf().coLogo;if(lg){const im=new Image();im.onload=()=>{try{x.fillStyle='#fff';x.fillRect(0,0,180,180);const k=Math.min(148/im.width,148/im.height);x.drawImage(im,(180-im.width*k)/2,(180-im.height*k)/2,im.width*k,im.height*k);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}};im.src=lg;return}x.fillStyle='#1F5F8B';x.fillRect(0,0,180,180);const k=180/48;x.fillStyle='#fff';x.beginPath();[[5,37],[18.5,17],[26,27.5],[31.5,20],[43,37]].forEach(([a,b],i)=>i?x.lineTo(a*k,b*k):x.moveTo(a*k,b*k));x.closePath();x.fill();x.strokeStyle='#2E7D5B';x.lineWidth=3.4*k;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(14.5*k,30.5*k);x.lineTo(18.7*k,34.7*k);x.lineTo(28*k,24.7*k);x.stroke();const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}}
-const APP_VERSION='3.15.1';
+const APP_VERSION='3.16.0';
 /* Version 3.5 : sur les anciennes données, le profil « Patron » devient « Simon » avec son mot de passe */
 function migrateBoss(){const s=DB['s:patron'];if(!s||s._del||s.role!=='patron'||s.name!=='Patron'||s.pin)return;putMany([['s:patron',{...s,name:'Simon',pin:'12345'}]],true)}
 const SPLASH_T0=Date.now();
