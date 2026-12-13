@@ -567,6 +567,16 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 .hd.on b{background:var(--lake-s);color:#fff}
 .hd.today small{color:var(--lake);font-weight:700}
 
+/* Météo du jour */
+.wx{margin:0 0 16px;border-radius:var(--r-lg);padding:14px 16px 12px;color:#fff;background:linear-gradient(135deg,#0E4C92,#1593D9);box-shadow:0 8px 22px rgba(14,76,146,.22)}
+.wx .wt{display:flex;align-items:center;gap:12px}
+.wx .wi{width:48px;height:48px;flex:none}.wx .wi svg,.wx .hr svg{display:block;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wx .wm{flex:1;min-width:0}.wx .wm b{display:block;font-size:30px;line-height:1.05;letter-spacing:-.03em}.wx .wm span{font-size:var(--fs-3);opacity:.92}
+.wx .wr{text-align:right;font-size:var(--fs-3);line-height:1.45;opacity:.95}
+.wx .wh{display:flex;justify-content:space-between;margin-top:12px;padding:9px 6px 7px;border-radius:var(--r);background:rgba(255,255,255,.14)}
+.wx .hr{flex:1;text-align:center;font-size:var(--fs-2);line-height:1.35}.wx .hr.past{opacity:.5}.wx .hr svg{width:24px;height:24px;margin:2px auto}.wx .hr b{display:block;font-size:var(--fs-3)}
+.wx .wn{margin-top:10px;font-size:var(--fs-3);font-weight:600}
+.wx .wf{margin-top:8px;font-size:var(--fs-1);opacity:.8}
 /* Identité : logo, photo de profil, couleur d'accent */
 .mark.logo{background:#fff;padding:3px;border-radius:10px;object-fit:contain}
 .login .mark.logo{padding:6px;border-radius:var(--r)}
@@ -890,9 +900,35 @@ function viewSetPw(m){return `<div class="login"><div class="in">${markHTML()}<h
 function viewLogin(){const st=staff();return `<div class="login"><div class="in">${markHTML()}<h1>${brandH1()}</h1>${brandTag()?`<p class="tag">${esc(brandTag())}</p>`:'<div style="height:28px"></div>'}${st.length?`<form class="lform" onsubmit="event.preventDefault();App.signIn()" autocomplete="on"><h2>Connexion</h2><label class="lf"><span>Identifiant</span><input id="l_u" class="inp" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Ton prénom, en minuscules" value="${esc(ls.get('ccn_lastlogin','')||'')}"></label><label class="lf"><span>Mot de passe</span><span class="pwrap"><input id="l_p" class="inp" type="password" name="password" autocomplete="current-password" enterkeyhint="go"><button type="button" class="eye" aria-label="Afficher le mot de passe" onclick="const p=$('#l_p');p.type=p.type==='password'?'text':'password';this.innerHTML=ic(p.type==='password'?'eye':'eyeoff')">${ic('eye')}</button></span></label><p class="lerr" id="l_e" role="alert"></p><button class="btn white block" type="submit" id="l_go">${ic('login')}Se connecter</button><p class="lhelp">Tes codes te sont donnés par ${esc(bossName())}. Tu restes connecté sur ce téléphone jusqu'à ce que tu te déconnectes.</p></form>`:'<p class="tag">Chargement des données de l\'équipe…</p>'}<div class="alts">${Sync.on()?'':`<button class="alt" onclick="App.syncSetup()">${ic('link')}J'ai reçu un lien d'installation</button>`}<button class="alt2" onclick="Guide.open()">${ic('book')}Comment ça marche ?</button></div></div><div class="ridges" style="color:#24405A">${RIDGE}</div></div>`}
 
 /* ================= Ma journée ================= */
+/* Météo (Open-Meteo, sans clé) */
+const WX_ICO={sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',
+ part:'<circle cx="8.5" cy="8.5" r="3"/><path d="M8.5 2.5v1.2M2.5 8.5h1.2M4.3 4.3l.9.9M12.7 4.3l-.9.9"/><path d="M8 19h9.5a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.5 1.3A3 3 0 0 0 8 19Z"/>',
+ cloud:'<path d="M6.5 19h11a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.6A3.4 3.4 0 0 0 6.5 19Z"/>',
+ rain:'<path d="M6.5 15h11a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.6A3.4 3.4 0 0 0 6.5 15Z"/><path d="M8 18l-1 3M12.5 18l-1 3M17 18l-1 3"/>',
+ snow:'<path d="M6.5 14h11a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.6A3.4 3.4 0 0 0 6.5 14Z"/><path d="M8 18h.01M12 20h.01M16 18h.01M10 22h.01M14 22h.01"/>',
+ storm:'<path d="M6.5 14h11a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.6A3.4 3.4 0 0 0 6.5 14Z"/><path d="m12.5 14-2.5 4h3.5l-2 4"/>',
+ fog:'<path d="M4 8h16M3 12h18M5 16h14M8 20h8"/>'};
+function wxKind(c){c=+c;if(c===0)return['sun','Ciel dégagé'];if(c===1)return['part','Plutôt dégagé'];if(c===2)return['part','Éclaircies'];if(c===3)return['cloud','Couvert'];if(c===45||c===48)return['fog','Brouillard'];if(c>=51&&c<=57)return['rain','Bruine'];if(c>=61&&c<=67)return['rain','Pluie'];if(c>=71&&c<=77||c===85||c===86)return['snow','Neige'];if(c>=80&&c<=82)return['rain','Averses'];if(c>=95)return['storm','Orage'];return['cloud','Nuageux']}
+const wxSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${WX_ICO[k]||WX_ICO.cloud}</svg>`;
+const Wx={KEY:'ccn_wx',
+ spot(){const c=conf();return{lat:+c.wxLat||42.577,lon:+c.wxLon||2.067,name:c.wxName||'Les Angles'}},
+ async load(force){const w=ls.get(this.KEY,null),p=this.spot();if(!force&&w&&w.d&&Date.now()-w.t<30*60000&&w.k===p.lat+','+p.lon)return false;if(!navigator.onLine)return false;
+  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),7000);
+   const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&elevation=1600&current=temperature_2m,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=Europe%2FParis&forecast_days=2&wind_speed_unit=kmh`,{signal:ctl.signal});clearTimeout(to);if(!r.ok)return false;
+   const d=await r.json();if(!d||!d.daily||!d.hourly)return false;ls.set(this.KEY,{t:Date.now(),k:p.lat+','+p.lon,d});return true}catch(e){return false}},
+ html(){const w=ls.get(this.KEY,null);if(!w||!w.d)return '<div id="wx"></div>';const d=w.d,p=this.spot(),now=new Date(),hh=now.getHours(),off=hh>=17?1:0,day=d.daily,cur=d.current||{};
+  const dk=day.time[off],mx=Math.round(day.temperature_2m_max[off]),mn=Math.round(day.temperature_2m_min[off]),rain=day.precipitation_probability_max[off];
+  const [k,lab]=off?wxKind(day.weather_code[off]):wxKind(cur.weather_code!=null?cur.weather_code:day.weather_code[0]);
+  const big=off?mx:Math.round(cur.temperature_2m!=null?cur.temperature_2m:mx);
+  const slots=[8,10,12,14,16].map(h=>{const i=d.hourly.time.indexOf(dk+'T'+String(h).padStart(2,'0')+':00');if(i<0)return '';const kk=wxKind(d.hourly.weather_code[i])[0],pr=d.hourly.precipitation_probability[i];
+   return `<div class="hr${!off&&h+1<hh?' past':''}"><div>${h} h</div>${wxSvg(kk)}<b>${Math.round(d.hourly.temperature_2m[i])}°</b><div>${pr>=20?pr+' %':'&nbsp;'}</div></div>`}).join('');
+  const wet=[8,10,12,14,16].some(h=>{const i=d.hourly.time.indexOf(dk+'T'+String(h).padStart(2,'0')+':00');return i>=0&&d.hourly.precipitation_probability[i]>=50&&(off||h+2>=hh)});
+  const stale=Date.now()-w.t>3*3600000;
+  return `<div id="wx"><div class="wx" role="group" aria-label="Météo"><div class="wt"><span class="wi">${wxSvg(k)}</span><div class="wm"><b class="tnum">${big}°</b><span>${lab}${off?', demain':''}</span></div><div class="wr tnum">${esc(p.name)}<br>${mx}° / ${mn}°<br>${rain!=null?'Pluie '+rain+' %':''}${!off&&cur.wind_speed_10m!=null?'<br>Vent '+Math.round(cur.wind_speed_10m)+' km/h':''}</div></div><div class="wh">${slots}</div>${wet?`<div class="wn">${off?'Pluie probable demain':'Pluie probable aujourd\'hui'}, pense à l'équipement.</div>`:''}${stale?`<div class="wf">Hors ligne, données de ${hhmm(w.t)}.</div>`:''}</div></div>`},
+ async ensure(){const ch=await this.load();const el=document.getElementById('wx');if(el&&(ch||!el.firstChild))el.outerHTML=this.html()}};
 function viewToday(){const c=conf(),t=todayStr(),hol=holidayName(t),m=me(),day=DB[dayKey(t,m.id)];
  if(S.selOpen)return viewSelect();
- let h=`<div class="title"><h1>Bonjour ${esc(m.name)}</h1><p>${longDate(t)}${hol?`, jour férié (${esc(hol)})`:''}</p></div>`;
+ let h=`<div class="title"><h1>Bonjour ${esc(m.name)}</h1><p>${longDate(t)}${hol?`, jour férié (${esc(hol)})`:''}</p></div>`+Wx.html();setTimeout(()=>Wx.ensure(),0);
  const ab=absentOn(m.id,t);if(ab)h+=`<div class="notice">${ic('sun')}<div><b>${ABS[ab.type]}</b><p>Tu es noté absent jusqu'au ${shortDate(ab.to)}. Bon repos.</p></div></div>`;
  if(c.message)h+=`<div class="notice">${ic('mega')}<div><b>Message du patron</b><p>${esc(c.message)}</p></div></div>`;
  if(day&&day.note)h+=`<div class="notice">${ic('note')}<div><b>Note de ${esc(dayAuthor(day))} pour aujourd'hui</b><p class="pre">${esc(day.note)}</p></div></div>`;
@@ -1977,7 +2013,7 @@ function swMessages(){try{if(!('serviceWorker' in navigator))return;navigator.se
 /* ================= Démarrage ================= */
 function parseSetupHash(){const m=location.hash.match(/setup=([^&]+)/);if(!m)return;try{const c=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));if(c.url&&c.key&&c.team){const same=Sync.on()&&cfg.url===c.url&&cfg.key===c.key&&cfg.team===c.team;if(!same){cfg=c;ls.set('ccn_cfg',cfg);ls.set('ccn_off',0);DB={};pending={};lastSync=null;ls.set('ccn_last',null);ls.set('ccn_pending',{});saveCache()}ls.set('ccn_me',null);S.bootMsg="Appli connectée, choisis ton profil"}}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
 function touchIcon(){try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');if(!x)return;const lg=conf().coLogo;if(lg){const im=new Image();im.onload=()=>{try{x.fillStyle='#fff';x.fillRect(0,0,180,180);const k=Math.min(148/im.width,148/im.height);x.drawImage(im,(180-im.width*k)/2,(180-im.height*k)/2,im.width*k,im.height*k);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}};im.src=lg;return}x.fillStyle='#1F5F8B';x.fillRect(0,0,180,180);const k=180/48;x.fillStyle='#fff';x.beginPath();[[5,37],[18.5,17],[26,27.5],[31.5,20],[43,37]].forEach(([a,b],i)=>i?x.lineTo(a*k,b*k):x.moveTo(a*k,b*k));x.closePath();x.fill();x.strokeStyle='#2E7D5B';x.lineWidth=3.4*k;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(14.5*k,30.5*k);x.lineTo(18.7*k,34.7*k);x.lineTo(28*k,24.7*k);x.stroke();const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}}
-const APP_VERSION='3.17.0';
+const APP_VERSION='3.18.0';
 /* Version 3.5 : sur les anciennes données, le profil « Patron » devient « Simon » avec son mot de passe */
 function migrateBoss(){const s=DB['s:patron'];if(!s||s._del||s.role!=='patron'||s.name!=='Patron'||s.pin)return;putMany([['s:patron',{...s,name:'Simon',pin:'12345'}]],true)}
 const SPLASH_T0=Date.now();
