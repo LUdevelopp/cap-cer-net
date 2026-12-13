@@ -32,7 +32,7 @@ self.addEventListener('fetch', e => { if (isShell(e.request)) e.respondWith(shel
 
 async function shell(e) {
   let bad = null;
-  const net = fetch(e.request).then(async r => {
+  const net = fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(async r => {
     if (r.ok && r.type === 'basic' && !r.redirected) { const c = await caches.open(CACHE); await c.put(ROOT, r.clone()); return r; }
     if (r.status === 404 || r.status >= 500) bad = r; // page absente ou serveur en panne : on préfère la copie gardée
     return r;
