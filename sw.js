@@ -5,7 +5,7 @@
    - Notifications (Web Push) : le message arrive chiffré de la fonction « notify » ;
      on l'affiche, puis un appui sur la notification ouvre le bon écran de l'appli. */
 'use strict';
-const CACHE = 'ccn-shell-1', WAIT = 3500;
+const CACHE = 'ccn-shell-2', WAIT = 3500;
 const ROOT = new URL('./', self.location).href, ROOT_PATH = new URL(ROOT).pathname, INDEX_PATH = new URL('index.html', ROOT).pathname;
 const ICON = new URL('icon-192.png', ROOT).href;
 
@@ -13,7 +13,8 @@ const isShell = req => {
   if (req.method !== 'GET') return false;
   const u = new URL(req.url);
   if (u.origin !== self.location.origin) return false;
-  return req.mode === 'navigate' ? u.pathname.startsWith(ROOT_PATH) : (u.pathname === ROOT_PATH || u.pathname === INDEX_PATH);
+  if (u.searchParams.has('check')) return false; // vérifier la version en ligne, jamais dans le cache
+  return u.pathname === ROOT_PATH || u.pathname === INDEX_PATH;
 };
 
 self.addEventListener('install', e => {
@@ -23,7 +24,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('ccn-shell-') && k !== CACHE) await caches.delete(k);
     await self.clients.claim();
   })());
 });
