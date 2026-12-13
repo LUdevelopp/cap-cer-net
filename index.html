@@ -2059,7 +2059,7 @@ function swMessages(){try{if(!('serviceWorker' in navigator))return;navigator.se
 /* ================= Démarrage ================= */
 function parseSetupHash(){const m=location.hash.match(/setup=([^&]+)/);if(!m)return;try{const c=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));if(c.url&&c.key&&c.team){const same=Sync.on()&&cfg.url===c.url&&cfg.key===c.key&&cfg.team===c.team;if(!same){cfg=c;ls.set('ccn_cfg',cfg);ls.set('ccn_off',0);DB={};pending={};lastSync=null;ls.set('ccn_last',null);ls.set('ccn_pending',{});saveCache()}ls.set('ccn_me',null);S.bootMsg="Appli connectée, choisis ton profil"}}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
 function touchIcon(){try{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');if(!x)return;const lg=conf().coLogo;if(lg){const im=new Image();im.onload=()=>{try{x.fillStyle='#fff';x.fillRect(0,0,180,180);const k=Math.min(148/im.width,148/im.height);x.drawImage(im,(180-im.width*k)/2,(180-im.height*k)/2,im.width*k,im.height*k);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}};im.src=lg;return}x.fillStyle='#1F5F8B';x.fillRect(0,0,180,180);const k=180/48;x.fillStyle='#fff';x.beginPath();[[5,37],[18.5,17],[26,27.5],[31.5,20],[43,37]].forEach(([a,b],i)=>i?x.lineTo(a*k,b*k):x.moveTo(a*k,b*k));x.closePath();x.fill();x.strokeStyle='#2E7D5B';x.lineWidth=3.4*k;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(14.5*k,30.5*k);x.lineTo(18.7*k,34.7*k);x.lineTo(28*k,24.7*k);x.stroke();const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}}
-const APP_VERSION='3.19.0';
+const APP_VERSION='3.19.1';
 /* Version 3.5 : sur les anciennes données, le profil « Patron » devient « Simon » avec son mot de passe */
 function migrateBoss(){const s=DB['s:patron'];if(!s||s._del||s.role!=='patron'||s.name!=='Patron'||s.pin)return;putMany([['s:patron',{...s,name:'Simon',pin:'12345'}]],true)}
 const SPLASH_T0=Date.now();
@@ -2085,7 +2085,7 @@ async function boot(){applyTheme();brandSplash();try{const mq=matchMedia('(prefe
  if(window.visualViewport){visualViewport.addEventListener('resize',()=>Chat.fit());visualViewport.addEventListener('scroll',()=>Chat.fit())}
  window.addEventListener('resize',()=>Chat.fit());
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.chat){if(S.chat.conv)Chat.back();else Chat.close()}});
- document.addEventListener('visibilitychange',()=>{if(document.hidden){Chat.typingOff();return}Chat.beat();flushPush();Push.sync();if(Sync.on()){flush();pull(false)}if(Date.now()-lastUpdCheck>20*60000&&!$('#modal').innerHTML)checkUpdate()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){Chat.typingOff();return}Chat.beat();flushPush();Push.sync();if(Sync.on()){flush();pull(false)}if(Date.now()-lastUpdCheck>45000&&!$('#modal').innerHTML)checkUpdate()});
  window.addEventListener('online',()=>{flushPush();Push.sync();if(Sync.on()){flush();pull(false)}});
  window.addEventListener('scroll',()=>{const t=$('#top');if(t)t.classList.toggle('scrolled',window.scrollY>4)},{passive:true});
  document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(S.dirty&&!$('#modal').innerHTML&&!S.selOpen&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&!(S.tab==='copros'&&S.bView==='map')){S.dirty=false;render()}},300))}
