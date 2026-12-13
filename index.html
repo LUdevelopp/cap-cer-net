@@ -1254,7 +1254,7 @@ function viewSettings(){const c=conf(),m=me(),P=isPatron(),on=Sync.on();
   ${cell({ico:'key',tone:'grey',t:'Changer mon mot de passe',on:'App.myPw()',chev:1})}${cell({ico:'logout',tone:'grey',t:'Se déconnecter',on:'App.logout()',chev:1})}
    ${cell({ico:'bell',tone:Push.state()==='on'?'green':'amber',t:'Notifications',s:Push.line(),on:'App.pushSetup()',chev:1})}
   ${cell({ico:'nav',t:'Application GPS',v:NAVNAME[myNav()],on:'App.pickNav()',chev:1})}
-  ${cell({ico:'moon',t:'Apparence',v:THEMES[themePref()],on:'App.pickTheme()',chev:1})}${cell({ico:'checkc',tone:'grey',t:'Retours haptiques',s:'Vibrations sur appareils compatibles',v:Premium.enabled()?'Activés':'Désactivés',on:'Premium.toggle()',chev:1})}${cell({ico:'phone',tone:'grey',t:'Voix de démarrage',s:'Signature sonore Cap-Cer Net',v:IntroVoice.enabled()?'Activée':'Désactivée',on:'IntroVoice.toggle()',chev:1})}${cell({ico:'play',tone:'grey',t:'Écouter la signature vocale',s:'Voix française de cet appareil',on:'IntroVoice.preview()',chev:1})}</div>`;
+  ${cell({ico:'moon',t:'Apparence',v:THEMES[themePref()],on:'App.pickTheme()',chev:1})}${cell({ico:'checkc',tone:'grey',t:'Retours haptiques',s:'Vibrations sur appareils compatibles',v:Premium.enabled()?'Activés':'Désactivés',on:'Premium.toggle()',chev:1})}${cell({ico:'phone',tone:'grey',t:'Voix de démarrage',s:'Signature sonore Cap-Cer Net',v:IntroVoice.enabled()?'Activée':'Désactivée',on:'IntroVoice.toggle()',chev:1})}${cell({ico:'play',tone:'grey',t:'Écouter la signature vocale',s:'Enregistrement audio, sans synthèse vocale',on:'IntroVoice.preview()',chev:1})}${cell({ico:'upload',tone:'grey',t:'Importer la signature MP3',s:'Essai sur cet appareil',on:'IntroVoice.importFile()',chev:1})}${IntroVoice.hasLocal()?cell({ico:'trash',tone:'grey',t:'Retirer le MP3 personnel',on:'IntroVoice.resetFile()',chev:1}):''}</div>`;
  if(P){h+=`<div class="gt">Gestion</div><div class="group">
   ${cell({ico:'mega',tone:'amber',t:"Message à l'équipe",s:c.message?esc(c.message):'Aucun message affiché',on:'App.editMsg()',chev:1})}
   ${cell({ico:'repeat',tone:'amber',t:'Remplacer une absence',s:"Répartir les copros d'un absent entre les autres",on:'App.replace()',chev:1})}
@@ -2175,22 +2175,26 @@ const Voice=(function voiceFactory(){
  function playing(){return Array.from(document.querySelectorAll("#cbody audio")).some(a=>!a.paused&&!a.ended)}
  return {start,stop,cancel,send,markup,listen,playing,validAudio,audioKey};
 })();
-const IntroVoice=(function introFactory(env){
+const IntroVoice=(function recordedIntro(env){
  const {win,doc,store,now,notify,refresh}=env;
- const key="ccn_intro_sound";let started=false,attempted=false,utterance=null,deadline=0,autoTimer=null,expiryTimer=null,retry=false;
+ const key="ccn_intro_sound",audioKey="ccn_intro_mp3";let audio=null,played=false,deadline=0,timer=null,expiry=null,attempt=0,unavailable=false;
  const enabled=()=>store.get(key,true)!==false;
- const supported=()=>!!win.speechSynthesis&&typeof win.SpeechSynthesisUtterance==="function";
- function choose(voices){return (voices||[]).filter(v=>v.localService===true&&/^fr(?:-|_ |$)/i.test(v.lang||"")).sort((a,b)=>score(b)-score(a))[0]||null}
- function score(v){const n=v.name||"";return (/^fr[-_]FR$/i.test(v.lang||"")?30:0)+(/audrey|am[eé]lie|aur[eé]lie|hortense|virginie|marie|julie|female/i.test(n)?18:0)+(/premium|enhanced|am[eé]lior|naturel|natural/i.test(n)?12:0)+(v.default?2:0)}
- function remove(){doc.removeEventListener("click",gesture,true);doc.removeEventListener("keydown",gesture,true);if(autoTimer!==null){win.clearTimeout(autoTimer);autoTimer=null}if(expiryTimer!==null){win.clearTimeout(expiryTimer);expiryTimer=null}}
- function gesture(e){if(!e.isTrusted||now()>deadline||!enabled()||started)return;if(e.type==="keydown"&&(e.repeat||["Shift","Alt","Control","Meta","Tab","Escape"].includes(e.key)))return;if(e.target?.closest?.("[data-intro-control]"))return;play(true)}
- function play(user=false,force=false){if(!enabled()&&!force)return false;if(!supported()){if(force)notify("Voix de démarrage indisponible sur cet appareil.");return false}if(started&&!force)return false;if(attempted&&!user&&!force)return false;const synth=win.speechSynthesis;try{const voice=choose(synth.getVoices());if(!voice){if(force)notify("Aucune voix française locale disponible sur cet appareil.");return false}if(utterance){try{synth.cancel()}catch(e){}}const u=new win.SpeechSynthesisUtterance("Cap serre Net.");u.voice=voice;u.lang=voice.lang||"fr-FR";u.rate=.83;u.pitch=.90;u.volume=.65;utterance=u;attempted=true;u.onstart=()=>{if(utterance!==u)return;started=true;remove()};u.onend=()=>{if(utterance!==u)return;utterance=null};u.onerror=()=>{if(utterance!==u)return;utterance=null;if(user&&!force){retry=true}if(force)notify("Lecture audio indisponible. Vérifie le volume et les voix de ton appareil.")};synth.speak(u);return true}catch(e){utterance=null;if(force)notify("Impossible de lire la voix de démarrage.");return false}}
- function init(){if(!enabled()||!supported()||doc.hidden)return;deadline=now()+8000;doc.addEventListener("click",gesture,true);doc.addEventListener("keydown",gesture,true);autoTimer=win.setTimeout(()=>{if(!doc.hidden&&!started)play(false)},1050);expiryTimer=win.setTimeout(remove,8000)}
- function toggle(){const next=!enabled();if(!store.set(key,next))return notify("Impossible d’enregistrer le réglage.");if(!next){remove();if(utterance){try{win.speechSynthesis.cancel()}catch(e){}utterance=null}}else{play(true,true)}refresh();notify(next?"Voix de démarrage activée":"Voix de démarrage désactivée")}
- function preview(){return play(true,true)}
- return {init,toggle,preview,enabled,supported,choose};
+ const supported=()=>typeof win.Audio==="function";
+ const valid=x=>typeof x==="string"&&x.length<=400100&&/^data:audio\/(?:mpeg|mp3);base64,[A-Za-z0-9+/]+={0,2}$/i.test(x);
+ const source=()=>{const v=store.get(audioKey,null);return valid(v)?v:"./intro.mp3"};
+ function remove(){doc.removeEventListener("click",gesture,true);doc.removeEventListener("keydown",gesture,true);if(timer!==null){win.clearTimeout(timer);timer=null}if(expiry!==null){win.clearTimeout(expiry);expiry=null}}
+ function gesture(e){if(!e.isTrusted||now()>deadline||!enabled()||played||unavailable)return;if(e.type==="keydown"&&(e.repeat||["Shift","Alt","Control","Meta","Tab","Escape"].includes(e.key)))return;if(e.target?.closest?.("[data-intro-control]"))return;play(false)}
+ function stop(){attempt++;if(audio){try{audio.pause();audio.currentTime=0}catch(e){}}}
+ function ensure(){if(audio)return audio;audio=new win.Audio(source());audio.preload="auto";audio.volume=.70;return audio}
+ function play(force=false){if(!enabled()&&!force||played&&!force||unavailable&&!force)return false;if(!supported()){if(force)notify("Lecture audio indisponible sur cet appareil.");return false}if(force)stop();const id=++attempt;try{const a=ensure();if(!a.paused&&!force)return true;const promise=a.play();Promise.resolve(promise).then(()=>{if(id!==attempt)return;played=true;remove()},e=>{if(id!==attempt)return;if(e?.name==="NotSupportedError"||a.error?.code===4){unavailable=true;remove();if(force)notify("Le fichier audio n’est pas encore installé. Tu peux importer le MP3 dans les réglages.")}else if(force)notify("Lecture bloquée. Vérifie le volume et réessaie.")});return true}catch(e){if(force)notify("Lecture audio indisponible.");return false}}
+ function init(){if(!enabled()||!supported()||doc.hidden)return;deadline=now()+8000;doc.addEventListener("click",gesture,true);doc.addEventListener("keydown",gesture,true);timer=win.setTimeout(()=>{if(!doc.hidden&&!played)play(false)},1050);expiry=win.setTimeout(remove,8000)}
+ function toggle(){const next=!enabled();if(!store.set(key,next))return notify("Impossible d’enregistrer le réglage.");if(!next){remove();stop()}else play(true);refresh();notify(next?"Voix de démarrage activée":"Voix de démarrage désactivée")}
+ function preview(){return play(true)}
+ function importFile(){const i=doc.createElement("input");i.type="file";i.accept=".mp3,audio/mpeg";i.onchange=()=>{const f=i.files?.[0];if(!f)return;if(f.size>300000||f.size<128||!(/\.mp3$/i.test(f.name)||f.type==="audio/mpeg"))return notify("Choisis un court fichier MP3 de moins de 300 Ko.");const reader=new win.FileReader();reader.onload=()=>{let data=String(reader.result||"").replace(/^data:[^;,]*;base64,/i,"data:audio/mpeg;base64,");if(!valid(data)||!store.set(audioKey,data))return notify("Impossible d’enregistrer ce fichier audio.");stop();audio=null;unavailable=false;played=false;notify("Signature enregistrée sur cet appareil. Appuie sur Écouter pour la tester.");refresh()};reader.onerror=()=>notify("Impossible de lire ce fichier.");reader.readAsDataURL(f)};i.click()}
+ function resetFile(){stop();audio=null;unavailable=false;played=false;store.set(audioKey,null);refresh();notify("Signature personnelle retirée.")}
+ return {init,toggle,preview,enabled,importFile,resetFile,hasLocal:()=>valid(store.get(audioKey,null))};
 })({win:window,doc:document,store:ls,now:()=>Date.now(),notify:toast,refresh:()=>{render._login=null;render()}});
-const APP_VERSION='3.24.0';
+const APP_VERSION='3.24.1';
 /* Version 3.5 : sur les anciennes données, le profil « Patron » devient « Simon » avec son mot de passe */
 
 const SPLASH_T0=Date.now();
