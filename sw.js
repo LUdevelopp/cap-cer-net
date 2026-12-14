@@ -5,7 +5,7 @@
    - Notifications (Web Push) : le message arrive chiffré de la fonction « notify » ;
      on l'affiche, puis un appui sur la notification ouvre le bon écran de l'appli. */
 'use strict';
-const CACHE = 'ccn-shell-3', WAIT = 3500;
+const CACHE = 'ccn-shell-4', WAIT = 3500;
 const ROOT = new URL('./', self.location).href, ROOT_PATH = new URL(ROOT).pathname, INDEX_PATH = new URL('index.html', ROOT).pathname;
 const ICON = new URL('icon-192.png', ROOT).href;
 
