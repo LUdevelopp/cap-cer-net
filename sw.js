@@ -5,7 +5,7 @@
    - Notifications (Web Push) : le message arrive chiffré de la fonction « notify » ;
      on l'affiche, puis un appui sur la notification ouvre le bon écran de l'appli. */
 'use strict';
-const CACHE = 'ccn-shell-2', WAIT = 3500;
+const CACHE = 'ccn-shell-3', WAIT = 3500;
 const ROOT = new URL('./', self.location).href, ROOT_PATH = new URL(ROOT).pathname, INDEX_PATH = new URL('index.html', ROOT).pathname;
 const ICON = new URL('icon-192.png', ROOT).href;
 
@@ -19,12 +19,12 @@ const isShell = req => {
 
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.add(new Request(ROOT, { cache: 'reload' }))).catch(() => {}));
+  e.waitUntil((async()=>{const c=await caches.open(CACHE);const r=await fetch(ROOT,{cache:'reload'});if(!r.ok||r.redirected||!((r.headers.get('content-type')||'').includes('text/html')))throw Error('Application indisponible');await c.put(ROOT,r)})());
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith('ccn-shell-') && k !== CACHE) await caches.delete(k);
+    if(await (await caches.open(CACHE)).match(ROOT))for (const k of await caches.keys()) if (k.startsWith('ccn-shell-') && k !== CACHE) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -34,8 +34,8 @@ self.addEventListener('fetch', e => { if (isShell(e.request)) e.respondWith(shel
 async function shell(e) {
   let bad = null;
   const net = fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(async r => {
-    if (r.ok && r.type === 'basic' && !r.redirected) { const c = await caches.open(CACHE); await c.put(ROOT, r.clone()); return r; }
-    if (r.status === 404 || r.status >= 500) bad = r; // page absente ou serveur en panne : on préfère la copie gardée
+    if (r.ok && r.type === 'basic' && !r.redirected && (r.headers.get('content-type')||'').includes('text/html')) { const c = await caches.open(CACHE); await c.put(ROOT, r.clone()); return r; }
+    if (r.redirected || !r.ok || !(r.headers.get('content-type')||'').includes('text/html')) bad = r; // page absente ou serveur en panne : on préfère la copie gardée
     return r;
   });
   e.waitUntil(net.catch(() => {}));
