@@ -5,9 +5,11 @@
    - Notifications (Web Push) : le message arrive chiffré de la fonction « notify » ;
      on l'affiche, puis un appui sur la notification ouvre le bon écran de l'appli. */
 'use strict';
-const CACHE = 'ccn-shell-4', WAIT = 3500;
+const CACHE = 'ccn-shell-5', WAIT = 3500;
 const ROOT = new URL('./', self.location).href, ROOT_PATH = new URL(ROOT).pathname, INDEX_PATH = new URL('index.html', ROOT).pathname;
 const ICON = new URL('icon-192.png', ROOT).href;
+const ASCENSION_ASSET = new URL('assets/alpine-launch.svg', ROOT).href;
+const isAscension = req => req.method === 'GET' && req.url === ASCENSION_ASSET;
 
 const isShell = req => {
   if (req.method !== 'GET') return false;
@@ -19,7 +21,7 @@ const isShell = req => {
 
 self.addEventListener('install', e => {
   self.skipWaiting();
-  e.waitUntil((async()=>{const c=await caches.open(CACHE);const r=await fetch(ROOT,{cache:'reload'});if(!r.ok||r.redirected||!((r.headers.get('content-type')||'').includes('text/html')))throw Error('Application indisponible');await c.put(ROOT,r)})());
+  e.waitUntil((async()=>{const c=await caches.open(CACHE);const r=await fetch(ROOT,{cache:'reload'});if(!r.ok||r.redirected||!((r.headers.get('content-type')||'').includes('text/html')))throw Error('Application indisponible');await c.put(ROOT,r);try{const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),2500);try{const a=await fetch(ASCENSION_ASSET,{signal:ctl.signal});if(a.ok&&!a.redirected&&(a.headers.get('content-type')||'').includes('image/svg+xml'))await c.put(ASCENSION_ASSET,a)}finally{clearTimeout(timer)}}catch(_){} })());
 });
 
 self.addEventListener('activate', e => {
@@ -29,7 +31,14 @@ self.addEventListener('activate', e => {
   })());
 });
 
-self.addEventListener('fetch', e => { if (isShell(e.request)) e.respondWith(shell(e)); });
+self.addEventListener('fetch', e => { if (isShell(e.request)) e.respondWith(shell(e)); else if(isAscension(e.request))e.respondWith(ascensionAsset(e.request)); });
+async function ascensionAsset(req){
+ const c=await caches.open(CACHE),hit=await c.match(ASCENSION_ASSET);
+ if(hit)return hit;
+ const r=await fetch(req);
+ if(r.ok&&!r.redirected&&(r.headers.get('content-type')||'').includes('image/svg+xml'))try{await c.put(ASCENSION_ASSET,r.clone())}catch(_){}
+ return r;
+}
 
 async function shell(e) {
   let bad = null;
