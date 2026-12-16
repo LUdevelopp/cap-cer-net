@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const sw=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
+const start=html.indexOf('const CapScan='),end=html.indexOf('/* Assistant nettoyage : guide local et scanner',start);
+const scan=new Function('document','window','URL',html.slice(start,end)+'return CapScan;')({addEventListener(){}},{addEventListener(){}},URL);
+const dataStart=html.indexOf('})([[',end)+3,dataEnd=html.indexOf(',v=>String',dataStart);
+const [guides,products,links,urls]=JSON.parse('['+html.slice(dataStart,dataEnd)+']');
+test('scripts inline and service worker compile',()=>{for(const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi))new Function(m[1]);new Function(sw)});
+test('catalogue data integrity',()=>{const g=new Set(guides.map(r=>r[0])),p=new Set(products.map(r=>r[0]));assert.equal(g.size,guides.length);assert.equal(p.size,products.length);assert.ok(g.size>=179);assert.ok(p.size>=223);for(const [id,refs] of Object.entries(links)){assert.ok(g.has(id));for(const ref of refs)assert.ok(p.has(ref))}for(const product of products)if(product[6])assert.ok(urls[product[6]])});
+test('EAN validation',()=>{assert.equal(scan.valid('3017620422003'),true);assert.equal(scan.valid('3017620422004'),false);assert.equal(scan.valid(''),false)});
+test('GS1 and unsafe QR',()=>{assert.equal(scan.parse('https://id.gs1.org/01/03017620422003').code,'03017620422003');assert.equal(scan.parse('javascript:alert(1)').bad,true)});
+test('strict notice identification',()=>{assert.equal(scan.exactNotice('Nettoyant universel multi-usages pH neutre','Starwax'),6);assert.equal(scan.exactNotice('Nettoyant multi-usages','Starwax'),null)});
+test('photo candidates and missing data',()=>{assert.deepEqual(scan.photoSources({}),[]);assert.equal(scan.photoSources({selected_images:{front:{display:{fr:'https://example.com/front.jpg'}}}})[0],'https://example.com/front.jpg');assert.deepEqual(scan.photoSources({image_url:'http://example.com/photo.jpg'}),[])});
+test('navigation and automatic scanner entry',()=>{for(const name of ['Accueil','Travail','Outils','Profil'])assert.ok(html.includes('"'+name+'"'));assert.ok(html.includes('if(k==="scan")CapScan.start()'))});
