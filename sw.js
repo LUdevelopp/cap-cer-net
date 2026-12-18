@@ -1,11 +1,6 @@
-/* Cap-Cer Net : démarrage sans réseau et notifications.
-   - Page de l'appli : le réseau d'abord (donc les mises à jour arrivent comme avant) ;
-     si le réseau manque ou met plus de 3,5 s, on ouvre la dernière copie gardée.
-   - Tout le reste (base équipe, polices, carte, photos) est laissé au navigateur.
-   - Notifications (Web Push) : le message arrive chiffré de la fonction « notify » ;
-     on l'affiche, puis un appui sur la notification ouvre le bon écran de l'appli. */
+/* Cap-Cer Net. Sur réseau lent, ouvrir la copie locale et actualiser la prochaine ouverture. */
 'use strict';
-const CACHE = 'ccn-shell-5', WAIT = 3500;
+const CACHE = 'ccn-shell-6', WAIT = 180;
 const ROOT = new URL('./', self.location).href, ROOT_PATH = new URL(ROOT).pathname, INDEX_PATH = new URL('index.html', ROOT).pathname;
 const ICON = new URL('icon-192.png', ROOT).href;
 const ASCENSION_ASSET = new URL('assets/alpine-launch.svg', ROOT).href;
@@ -40,19 +35,28 @@ async function ascensionAsset(req){
  return r;
 }
 
-async function shell(e) {
-  let bad = null;
-  const net = fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(async r => {
-    if (r.ok && r.type === 'basic' && !r.redirected && (r.headers.get('content-type')||'').includes('text/html')) { const c = await caches.open(CACHE); await c.put(ROOT, r.clone()); return r; }
-    if (r.redirected || !r.ok || !(r.headers.get('content-type')||'').includes('text/html')) bad = r; // page absente ou serveur en panne : on préfère la copie gardée
-    return r;
-  });
-  e.waitUntil(net.catch(() => {}));
-  let r = null;
-  try { r = await Promise.race([net, new Promise((_, no) => setTimeout(() => no(new Error('lent')), WAIT))]); } catch (_) { r = null; }
-  if (r && r !== bad) return r;
-  const hit = await (await caches.open(CACHE)).match(ROOT, { ignoreVary: true });
-  return hit || bad || r || net; // sans copie : réponse du réseau, ou erreur réseau normale
+function shell(e) {
+  const cache = caches.open(CACHE).catch(() => null);
+  const local = cache.then(c => c?.match(ROOT, {ignoreVary:true})).catch(() => null);
+  const forced = new URL(e.request.url).searchParams.has('v');
+  const valid = r => r && r.ok && r.type === 'basic' && !r.redirected &&
+    (r.headers.get('content-type') || '').includes('text/html');
+  const network = fetch(e.request.url, {cache:'no-cache', credentials:'same-origin'}).catch(() => null);
+  // Cloner avant lecture, sans bloquer le premier affichage sur l'écriture disque.
+  e.waitUntil(network.then(r => {
+    if (!valid(r)) return;
+    const copy = r.clone();
+    return cache.then(c => c?.put(ROOT,copy));
+  }).catch(() => {}));
+  return (async () => {
+    let timer;
+    const first = await Promise.race([network,new Promise(resolve => {
+      timer=setTimeout(()=>resolve(null),forced?3500:WAIT);
+    })]);
+    clearTimeout(timer);
+    if(valid(first)) return first;
+    return (await local) || first || (await network) || Response.error();
+  })();
 }
 
 /* ---- Notifications ---- */
